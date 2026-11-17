@@ -23,6 +23,10 @@ library(autograph)
 library(infernet)
 library(ergm)
 library(learnr)
+# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app
+# {cli} picks its Shiny handler, which fails in exercises that have no session
+# ("Can only use Progress$new() inside a Shiny app"). Turn progress bars off.
+options(cli.progress_handlers_only = character())
 data(florentine) # loads flomarriage and flobusiness data
 data(faux.magnolia.high) # loads the Magnolia high school data
 flom.bern <- ergm(flomarriage ~ edges)
