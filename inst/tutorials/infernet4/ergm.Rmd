@@ -114,7 +114,7 @@ flomarriage # Data on marriage alliances among Renaissance Florentine families
 
 We see 16 nodes and 20 edges in this undirected network.
 Let's get a little more information about the network.
-What is this network's density?
+What is this network's `r gloss("density")`?
 What attributes are attached to the nodes of this network that we might
 use in modelling?
 
@@ -132,7 +132,7 @@ All 3 are numeric valued attributes.
 
 Now, let's visualise this network (with labels),
 and sizing the nodes by their wealth.
-What do you observe? Describe the network in terms of configurations.
+What do you observe? Describe the network in terms of `r gloss("configurations", "configuration")`.
 
 ```{r vis-flomarriage, exercise=TRUE, exercise.setup = "ergm-data", fig.width=8}
 graphr(flomarriage, node_size = "wealth")
@@ -142,7 +142,7 @@ as_tidygraph(flomarriage) |> mutate_nodes(Degree = node_by_deg()) |>
 ```
 
 Network configurations are small patterns of ties within the graph 
-or subgraphs, which are sometimes referred to as network motifs 
+or `r gloss("subgraphs", "subgraph")`, which are sometimes referred to as network `r gloss("motifs", "motif")` 
 (Milo et al. 2002 in Lubell et al. 2014, p. 23).
 If a configuration represents an outcome of some social process 
 occurring within the network, 
@@ -150,9 +150,9 @@ then that configuration occurring at a higher frequency in the observed network
 than expected by chance once other possibly relevant processes are controlled
 can be viewed as evidence for such a process/mechanism.
 
-We see there is one isolate and a giant component,
-some nodes have more ties (Medici, Strozzi) and others are pendants,
-and it looks like there are several triangles.
+We see there is one `r gloss("isolate")` and a `r gloss("giant component", "giant")`,
+some nodes have more ties (Medici, Strozzi) and others are `r gloss("pendants", "pendant")`,
+and it looks like there are several `r gloss("triangles", "triangle")`.
 
 ## Bernoulli model
 
@@ -609,7 +609,7 @@ So far we have (mostly) fitted a model to the observed network using only struct
 But we are often interested in these effects on top of traditional explanations,
 or as controls for those traditional explanations.
 Below consider the effect of two potential explanations: 
-money (the nodal covariate `nodecov(wealth)`) and the related business network (`dyadcov(flobusiness)`).
+money (the nodal covariate `nodecov(wealth)`) and the related business network (`dyadcov(flobusiness)`), a `r gloss("dyad")`-level covariate.
 
 ```{r markov-freeplay, exercise = TRUE, fig.width=9}
 
@@ -662,7 +662,7 @@ mixingmatrix(magnolia, "Race")
 
 Looks like there are some of every race, what's the problem?
 Ah, so the problem is that there are very few students in the "Other" category, 
-and these students form no homophilous (within-group)	ties.
+and these students form no `r gloss("homophilous", "homophily")` (within-group)	ties.
 Same with "Hispanic" students.
 The empty cells are what produce the `-Inf` estimates.
 To avoid this, you can remove this category from the `nodematch()` call.
@@ -944,3 +944,36 @@ or logistic regression?
 
 ```
 
+## Summary
+
+Well done — you have completed the tutorial on modelling with ERGMs!
+Along the way, you have learned to use these functions:
+
+| Function | What it does |
+|---|---|
+| `net_by_density()`, `node_by_deg()`, `tie_is_triangular()` | (netrics) describe the density, degrees, and triangles of the observed network |
+| `graphr()` | (autograph) graphs the observed and the simulated networks |
+| `as_network()`, `as_igraph()`, `to_giant()` | (manynet) prepare a `network` object for `{ergm}` |
+| `specify_ergm()` | rewrites an MRQAP formula as `{ergm}` terms |
+| `ergm()` | (ergm) fits an exponential random graph model from a formula of terms |
+| `edges`, `triangle` | (ergm) the Bernoulli term, and a Markov term for closure |
+| `nodecov()`, `nodematch(diff = , keep = )`, `dyadcov()` | (ergm) nodal covariate, homophily, and dyadic covariate terms |
+| `gwdegree(fixed = TRUE)`, `gwesp(fixed = TRUE)` | (ergm) geometrically weighted degree and closure terms, which avoid degeneracy |
+| `tidy()`, `glance()` | a model's table of coefficients (`exponentiate = TRUE` for odds ratios), and its fit statistics such as AIC and BIC |
+| `coef()`, `exp()`, `plogis()` | (base R) a model's coefficients, as odds ratios, or as probabilities |
+| `predict(output = "matrix")` | (ergm) the probability of a tie for each pair of nodes |
+| `simulate()` | (ergm) draws networks from a fitted model |
+| `gof()` | (ergm) goodness of fit of a model on degree, distance, shared partners, and triad census |
+| `plot()` | (autograph) draws a model's MCMC statistics, or a goodness-of-fit result |
+| `control.ergm(seed = )`, `mcmc.diagnostics()` | (ergm) control the estimation, and check whether the MCMC chain converged |
+| `mixingmatrix()` | (ergm) counts the ties between and within each category, to find empty cells |
+
+This completes the `{infernet}` tutorials.
+Run `run_tute()` at the console to see all available tutorials,
+including those in the other `{stocnet}` packages.
+
+### Glossary
+
+Here are some of the terms that we have covered in this tutorial:
+
+`r print_glossary()`

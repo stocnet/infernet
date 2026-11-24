@@ -578,8 +578,38 @@ Does advice follow friendship, office, or practice?
 Which terms would you hold fixed for each sender?
 
 
-## Glossary
+## Summary
 
-Here are some of the terms that we have covered in this module:
+Well done — you have completed the tutorial on diversity and regression!
+Along the way, you have learned to use these functions:
+
+| Function | What it does |
+|---|---|
+| `to_layer()`, `to_unsigned(keep = )`, `to_giant()`, `to_subgraph()` | (manynet) prepare a network: one layer, positive ties, the main component, a subset of nodes |
+| `net_by_richness()` | (netrics) number of categories of an attribute in the network |
+| `net_by_diversity()` | (netrics) Blau index: how evenly the nodes spread over an attribute's categories |
+| `to_subgraphs()` | (manynet) splits the network into one subgraph for each category |
+| `net_by_heterophily()` | (netrics) EI index: ties between (+1) rather than within (-1) categories |
+| `test_random()` | CUG test: compares a score with its distribution over random graphs |
+| `to_permuted(with_attr = TRUE)` | (manynet) reassigns nodes' positions while keeping the ties |
+| `test_permutation()` | QAP test: compares a score with its distribution over permutations of the network |
+| `plot()` | (autograph) draws a test's distribution, or an MRQAP model's coefficients, against the observed values |
+| `estimate_mrqap()` | fits a network regression (MRQAP) from a formula |
+| `ego()`, `alter()`, `diff()`, `same()` | sender, receiver, difference, and homophily terms of an attribute |
+| `same(diff = TRUE)`, `mix()`, `levels = ` | split a categorical attribute by category or by pair of categories, and choose which ones enter |
+| <code>&#124; sender + receiver</code>, <code>(1 &#124; sender) + (1 &#124; receiver)</code> | sender and receiver fixed effects, or random intercepts |
+| `tidy()`, `glance()`, `summary()` | a model's table of coefficients, its summary statistics, or both |
+| `control_mrqap()` | shows and checks a model's controls, such as `family`, `permute`, `seed`, and `ncores` |
+| `tie()`, `exchange()`, `indeg()` | terms that read another layer: its ties, its reverse ties, or a node's indegree |
+| `reporter()`, `reporter_ego`, `reporter_alter` | terms about who made each report in a cognitive social structure |
+| `specify_ergm()` | rewrites an MRQAP formula for `{ergm}`, and names each term it drops |
+
+When you are ready, continue with the "Diffusion and Contagion" tutorial,
+where the network is given and we ask what spreads across it.
+Run `run_tute()` at the console to see all available tutorials.
+
+### Glossary
+
+Here are some of the terms that we have covered in this tutorial:
 
 `r print_glossary()`

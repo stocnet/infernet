@@ -110,6 +110,29 @@ if (window.hljs) {
 
 <article class="topics" id="learnr-tutorial-content">
 
+<style>
+html { font-size: 115%; }
+.callout {
+  border-left: 3px solid #5775B1;
+  padding: 0.1em 1em;
+  margin: 1.2em 0;
+}
+.callout-label { color: #5775B1; }
+.page-toc { font-style: italic; }
+.page-toc-link { color: #5775B1; cursor: pointer; text-decoration: underline; }
+.tutorialTitle { color: #5775B1 !important; }
+#tutorial-topic .nav-link { color: #5775B1 !important; }
+.section a:not(.btn) { color: #5775B1; }
+.section a:not(.btn):hover { color: #465E8E; }
+.btn-tutorial-run,
+.btn-tutorial-run:hover,
+.btn-tutorial-run:focus,
+.btn-tutorial-run:active {
+  background-color: #5775B1;
+  border-color: #5775B1;
+  color: #fff;
+}
+</style>
 <div id="section-this-tutorial" class="section level2">
 <h2>This tutorial</h2>
 <p>This tutorial is inspired by the vignettes provided with the
@@ -147,8 +170,9 @@ flomarriage # Data on marriage alliances among Renaissance Florentine families
 </div>
 <p>We see 16 nodes and 20 edges in this undirected network. Let’s get a
 little more information about the network. What is this network’s
-density? What attributes are attached to the nodes of this network that
-we might use in modelling?</p>
+<abbr><dfn title='The density of a network is the proportion of possible ties that are present.'>
+density </dfn></abbr>? What attributes are attached to the nodes of this
+network that we might use in modelling?</p>
 <div class="tutorial-exercise" data-label="density" data-completion="1"
 data-diagnostics="1" data-startover="1" data-lines="0"
 data-pipe="|&gt;">
@@ -164,7 +188,8 @@ wealth. All 3 are numeric valued attributes.</p>
 <h3>Visualisation</h3>
 <p>Now, let’s visualise this network (with labels), and sizing the nodes
 by their wealth. What do you observe? Describe the network in terms of
-configurations.</p>
+<abbr><dfn title='A configuration network is one where the degree sequence is fixed.'>
+configurations </dfn></abbr>.</p>
 <div class="tutorial-exercise" data-label="vis-flomarriage"
 data-completion="1" data-diagnostics="1" data-startover="1"
 data-lines="0" data-pipe="|&gt;">
@@ -175,15 +200,25 @@ as_tidygraph(flomarriage) |&gt; mutate_nodes(Degree = node_by_deg()) |&gt;
 <script type="application/json" data-ui-opts="1">{"engine":"r","has_checker":false,"caption":"<span data-i18n=\"text.enginecap\" data-i18n-opts=\"{&quot;engine&quot;:&quot;R&quot;}\">R Code<\/span>"}</script>
 </div>
 <p>Network configurations are small patterns of ties within the graph or
-subgraphs, which are sometimes referred to as network motifs (Milo et
-al. 2002 in Lubell et al. 2014, p. 23). If a configuration represents an
-outcome of some social process occurring within the network, then that
-configuration occurring at a higher frequency in the observed network
-than expected by chance once other possibly relevant processes are
-controlled can be viewed as evidence for such a process/mechanism.</p>
-<p>We see there is one isolate and a giant component, some nodes have
-more ties (Medici, Strozzi) and others are pendants, and it looks like
-there are several triangles.</p>
+<abbr><dfn title='A subgraph comprises a subset of the nodes and ties in a network.'>
+subgraphs </dfn></abbr>, which are sometimes referred to as network
+<abbr><dfn title='A subgraph that is exceptional or significant compared to a null model.'>
+motifs </dfn></abbr> (Milo et al. 2002 in Lubell et al. 2014, p. 23). If
+a configuration represents an outcome of some social process occurring
+within the network, then that configuration occurring at a higher
+frequency in the observed network than expected by chance once other
+possibly relevant processes are controlled can be viewed as evidence for
+such a process/mechanism.</p>
+<p>We see there is one
+<abbr><dfn title='An isolate is a node with degree equal to zero.'>
+isolate </dfn></abbr> and a
+<abbr><dfn title='The giant component is the component that includes the most nodes in the network.'>
+giant component </dfn></abbr>, some nodes have more ties (Medici,
+Strozzi) and others are
+<abbr><dfn title='A pendant or leaf node has a degree of 1.'> pendants
+</dfn></abbr>, and it looks like there are several
+<abbr><dfn title='A cycle of length three in a network.'> triangles
+</dfn></abbr>.</p>
 </div>
 </div>
 <div id="section-bernoulli-model" class="section level2">
@@ -492,7 +527,7 @@ modelling!</p>
 <div id="section-markov-model" class="section level2">
 <h2>Markov model</h2>
 <pre><code>## ℹ Not plotting the statistics &quot;9&quot;, &quot;10&quot;, &quot;11&quot;, &quot;12&quot;, &quot;13&quot;, &quot;14&quot;, and &quot;15&quot;, because they do not vary across the simulations, so there is no distribution to show.</code></pre>
-<pre><code>## ℹ Not plotting the statistics &quot;6&quot;, &quot;7&quot;, &quot;8&quot;, &quot;9&quot;, &quot;10&quot;, &quot;11&quot;, &quot;12&quot;, &quot;13&quot;, and &quot;14&quot;, because they do not vary across the simulations, so there is no distribution to show.</code></pre>
+<pre><code>## ℹ Not plotting the statistics &quot;5&quot;, &quot;6&quot;, &quot;7&quot;, &quot;8&quot;, &quot;9&quot;, &quot;10&quot;, &quot;11&quot;, &quot;12&quot;, &quot;13&quot;, and &quot;14&quot;, because they do not vary across the simulations, so there is no distribution to show.</code></pre>
 <p><img src="ergm_files/figure-html/explain-bernfit-1.png" alt="" width="864" /></p>
 <p>Let’s review what we know about the marriage network to get a better
 fit. There are some nodes with more activity (higher degree) in this
@@ -648,7 +683,9 @@ only structural effects. But we are often interested in these effects on
 top of traditional explanations, or as controls for those traditional
 explanations. Below consider the effect of two potential explanations:
 money (the nodal covariate <code>nodecov(wealth)</code>) and the related
-business network (<code>dyadcov(flobusiness)</code>).</p>
+business network (<code>dyadcov(flobusiness)</code>), a
+<abbr><dfn title='A dyad is a pair of nodes and the ties between them.'>
+dyad </dfn></abbr>-level covariate.</p>
 <div class="tutorial-exercise" data-label="markov-freeplay"
 data-completion="1" data-diagnostics="1" data-startover="1"
 data-lines="0" data-pipe="|&gt;">
@@ -709,10 +746,12 @@ mixingmatrix(magnolia, &quot;Race&quot;)  </code></pre>
 </div>
 <p>Looks like there are some of every race, what’s the problem? Ah, so
 the problem is that there are very few students in the “Other” category,
-and these students form no homophilous (within-group) ties. Same with
-“Hispanic” students. The empty cells are what produce the
-<code>-Inf</code> estimates. To avoid this, you can remove this category
-from the <code>nodematch()</code> call.</p>
+and these students form no
+<abbr><dfn title='A tendency for nodes to connect to similar nodes.'>
+homophilous </dfn></abbr> (within-group) ties. Same with “Hispanic”
+students. The empty cells are what produce the <code>-Inf</code>
+estimates. To avoid this, you can remove this category from the
+<code>nodematch()</code> call.</p>
 <div class="tutorial-exercise" data-label="magncov2" data-completion="1"
 data-diagnostics="1" data-startover="1" data-lines="0"
 data-pipe="|&gt;">
@@ -978,6 +1017,174 @@ data-diagnostics="1" data-startover="1" data-lines="0"
 data-pipe="|&gt;">
 <script type="application/json" data-ui-opts="1">{"engine":"r","has_checker":false,"caption":"<span data-i18n=\"text.enginecap\" data-i18n-opts=\"{&quot;engine&quot;:&quot;R&quot;}\">R Code<\/span>"}</script>
 </div>
+</div>
+<div id="section-summary-1" class="section level2">
+<h2>Summary</h2>
+<p>Well done — you have completed the tutorial on modelling with ERGMs!
+Along the way, you have learned to use these functions:</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>net_by_density()</code>, <code>node_by_deg()</code>,
+<code>tie_is_triangular()</code></td>
+<td>(netrics) describe the density, degrees, and triangles of the
+observed network</td>
+</tr>
+<tr class="even">
+<td><code>graphr()</code></td>
+<td>(autograph) graphs the observed and the simulated networks</td>
+</tr>
+<tr class="odd">
+<td><code>as_network()</code>, <code>as_igraph()</code>,
+<code>to_giant()</code></td>
+<td>(manynet) prepare a <code>network</code> object for
+<code>{ergm}</code></td>
+</tr>
+<tr class="even">
+<td><code>specify_ergm()</code></td>
+<td>rewrites an MRQAP formula as <code>{ergm}</code> terms</td>
+</tr>
+<tr class="odd">
+<td><code>ergm()</code></td>
+<td>(ergm) fits an exponential random graph model from a formula of
+terms</td>
+</tr>
+<tr class="even">
+<td><code>edges</code>, <code>triangle</code></td>
+<td>(ergm) the Bernoulli term, and a Markov term for closure</td>
+</tr>
+<tr class="odd">
+<td><code>nodecov()</code>, <code>nodematch(diff = , keep = )</code>,
+<code>dyadcov()</code></td>
+<td>(ergm) nodal covariate, homophily, and dyadic covariate terms</td>
+</tr>
+<tr class="even">
+<td><code>gwdegree(fixed = TRUE)</code>,
+<code>gwesp(fixed = TRUE)</code></td>
+<td>(ergm) geometrically weighted degree and closure terms, which avoid
+degeneracy</td>
+</tr>
+<tr class="odd">
+<td><code>tidy()</code>, <code>glance()</code></td>
+<td>a model’s table of coefficients (<code>exponentiate = TRUE</code>
+for odds ratios), and its fit statistics such as AIC and BIC</td>
+</tr>
+<tr class="even">
+<td><code>coef()</code>, <code>exp()</code>, <code>plogis()</code></td>
+<td>(base R) a model’s coefficients, as odds ratios, or as
+probabilities</td>
+</tr>
+<tr class="odd">
+<td><code>predict(output = "matrix")</code></td>
+<td>(ergm) the probability of a tie for each pair of nodes</td>
+</tr>
+<tr class="even">
+<td><code>simulate()</code></td>
+<td>(ergm) draws networks from a fitted model</td>
+</tr>
+<tr class="odd">
+<td><code>gof()</code></td>
+<td>(ergm) goodness of fit of a model on degree, distance, shared
+partners, and triad census</td>
+</tr>
+<tr class="even">
+<td><code>plot()</code></td>
+<td>(autograph) draws a model’s MCMC statistics, or a goodness-of-fit
+result</td>
+</tr>
+<tr class="odd">
+<td><code>control.ergm(seed = )</code>,
+<code>mcmc.diagnostics()</code></td>
+<td>(ergm) control the estimation, and check whether the MCMC chain
+converged</td>
+</tr>
+<tr class="even">
+<td><code>mixingmatrix()</code></td>
+<td>(ergm) counts the ties between and within each category, to find
+empty cells</td>
+</tr>
+</tbody>
+</table>
+<p>This completes the <code>{infernet}</code> tutorials. Run
+<code>run_tute()</code> at the console to see all available tutorials,
+including those in the other <code>{stocnet}</code> packages.</p>
+<div id="section-glossary" class="section level3">
+<h3>Glossary</h3>
+<p>Here are some of the terms that we have covered in this tutorial:</p>
+<dl>
+<dt>
+Configuration
+</dt>
+<dd>
+A configuration network is one where the degree sequence is fixed.
+</dd>
+<dt>
+Density
+</dt>
+<dd>
+The density of a network is the proportion of possible ties that are
+present.
+</dd>
+<dt>
+Dyad
+</dt>
+<dd>
+A dyad is a pair of nodes and the ties between them.
+</dd>
+<dt>
+Giant
+</dt>
+<dd>
+The giant component is the component that includes the most nodes in the
+network.
+</dd>
+<dt>
+Homophily
+</dt>
+<dd>
+A tendency for nodes to connect to similar nodes.
+</dd>
+<dt>
+Isolate
+</dt>
+<dd>
+An isolate is a node with degree equal to zero.
+</dd>
+<dt>
+Motif
+</dt>
+<dd>
+A subgraph that is exceptional or significant compared to a null model.
+</dd>
+<dt>
+Pendant
+</dt>
+<dd>
+A pendant or leaf node has a degree of 1.
+</dd>
+<dt>
+Subgraph
+</dt>
+<dd>
+A subgraph comprises a subset of the nodes and ties in a network.
+</dd>
+<dt>
+Triangle
+</dt>
+<dd>
+A cycle of length three in a network.
+</dd>
+</dl>
 <p>
 <script type="application/shiny-prerendered" data-context="server-start">
 library(manynet)
@@ -986,6 +1193,10 @@ library(autograph)
 library(infernet)
 library(ergm)
 library(learnr)
+# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app
+# {cli} picks its Shiny handler, which fails in exercises that have no session
+# ("Can only use Progress$new() inside a Shiny app"). Turn progress bars off.
+options(cli.progress_handlers_only = character())
 data(florentine) # loads flomarriage and flobusiness data
 data(faux.magnolia.high) # loads the Magnolia high school data
 flom.bern <- ergm(flomarriage ~ edges)
@@ -1052,7 +1263,10 @@ output$`tutorial-exercise-ergm-data-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "ergm-data", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -1118,7 +1332,10 @@ output$`tutorial-exercise-density-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "density", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -1185,7 +1402,10 @@ output$`tutorial-exercise-vis-flomarriage-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "vis-flomarriage", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -1254,7 +1474,10 @@ output$`tutorial-exercise-flombern-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "flombern", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -1322,7 +1545,10 @@ output$`tutorial-exercise-flombee-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "flombee", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -1381,33 +1607,33 @@ learnr:::store_exercise_cache(structure(list(label = "flombee", global_setup = s
  
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "signfq", question = structure("Which statement is most detailed and correct?", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_42c81d5", 
+"character")), answers = list(structure(list(id = "lnr_ans_a412379", 
     option = "There is a statistically significant effect here.", 
     value = "There is a statistically significant effect here.", 
     label = structure("There is a statistically significant effect here.", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_1f09844", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_85a6195", 
     option = "The edges coefficient is negative, indicating that as the number of edges increases, the probability of a tie forming between any two nodes decreases.", 
     value = "The edges coefficient is negative, indicating that as the number of edges increases, the probability of a tie forming between any two nodes decreases.", 
     label = structure("The edges coefficient is negative, indicating that as the number of edges increases, the probability of a tie forming between any two nodes decreases.", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = structure("An edges-only model has no dependence between ties, so the probability of a tie does not change with the number of other edges.", html = TRUE, class = c("html", 
     "character")), type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_b1c2bbb", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_dd86e11", 
     option = "The edges coefficient is negative and statistically significant, indicating that as the number of edges increases, the probability of a tie forming between any two nodes decreases.", 
     value = "The edges coefficient is negative and statistically significant, indicating that as the number of edges increases, the probability of a tie forming between any two nodes decreases.", 
     label = structure("The edges coefficient is negative and statistically significant, indicating that as the number of edges increases, the probability of a tie forming between any two nodes decreases.", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = structure("An edges-only model has no dependence between ties, so the probability of a tie does not change with the number of other edges.", html = TRUE, class = c("html", 
     "character")), type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_3fc9fbb", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_a50a33a", 
     option = "The edges coefficient is negative and statistically significant, indicating that a tie between any two nodes is less likely than no tie, with the same probability (about 1/6) for every pair.", 
     value = "The edges coefficient is negative and statistically significant, indicating that a tie between any two nodes is less likely than no tie, with the same probability (about 1/6) for every pair.", 
     label = structure("The edges coefficient is negative and statistically significant, indicating that a tie between any two nodes is less likely than no tie, with the same probability (about 1/6) for every pair.", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_6b4ccbc", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_dc5561b", 
     option = "There are -1.609438 ties in this network.", value = "There are -1.609438 ties in this network.", 
     label = structure("There are -1.609438 ties in this network.", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_8cc1437", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_abdca79", 
     option = "There is no statistically significant effect here.", 
     value = "There is no statistically significant effect here.", 
     label = structure("There is no statistically significant effect here.", html = TRUE, class = c("html", 
@@ -1419,7 +1645,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
 "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
 "character")), message = NULL, post_message = NULL), ids = list(
     answer = "signfq-answer", question = "signfq"), loading = NULL, 
-    random_answer_order = TRUE, allow_retry = TRUE, seed = 2037678331.55113, 
+    random_answer_order = TRUE, allow_retry = TRUE, seed = 509241156.262866, 
     options = list()), class = c("learnr_radio", "tutorial_question"
 )), session = session)
 </script>
@@ -1435,7 +1661,10 @@ output$`tutorial-exercise-oddsratio-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "oddsratio", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -1505,7 +1734,10 @@ output$`tutorial-exercise-predprob-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "predprob", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -1575,7 +1807,10 @@ output$`tutorial-exercise-flom-sim-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "flom-sim", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -1645,7 +1880,10 @@ output$`tutorial-exercise-flom-gof-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "flom-gof", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -1718,7 +1956,10 @@ output$`tutorial-exercise-flom-markov-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "flom-markov", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -1787,7 +2028,10 @@ output$`tutorial-exercise-flom-mcmc-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "flom-mcmc", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -1848,20 +2092,20 @@ learnr:::store_exercise_cache(structure(list(label = "flom-mcmc", global_setup =
 
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "mcmcq", question = structure("In the output of <code>mcmc.diagnostics()<\u002fcode>, which results suggest a problem?", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_a4096e", 
+"character")), answers = list(structure(list(id = "lnr_ans_c821f50", 
     option = "A small p-value for the difference between the sample and the observed statistics", 
     value = "A small p-value for the difference between the sample and the observed statistics", 
     label = structure("A small p-value for the difference between the sample and the observed statistics", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_c22dcc0", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_241c0b6", 
     option = "A large autocorrelation at the first lag", value = "A large autocorrelation at the first lag", 
     label = structure("A large autocorrelation at the first lag", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_f77b72", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_2adbf06", 
     option = "A small Geweke p-value", value = "A small Geweke p-value", 
     label = structure("A small Geweke p-value", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_997ff0d", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_44a53c5", 
     option = "A trace that moves around zero with no trend", 
     value = "A trace that moves around zero with no trend", label = structure("A trace that moves around zero with no trend", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = structure("This is what a good chain looks like.", html = TRUE, class = c("html", 
@@ -1873,7 +2117,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
 "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
 "character")), message = NULL, post_message = NULL), ids = list(
     answer = "mcmcq-answer", question = "mcmcq"), loading = NULL, 
-    random_answer_order = FALSE, allow_retry = TRUE, seed = 912659284.07501, 
+    random_answer_order = FALSE, allow_retry = TRUE, seed = 553379876.742312, 
     options = list()), class = c("learnr_checkbox", "tutorial_question"
 )), session = session)
 </script>
@@ -1889,7 +2133,10 @@ output$`tutorial-exercise-markov-predict-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "markov-predict", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -1963,7 +2210,10 @@ output$`tutorial-exercise-flom-mark1-gof-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "flom-mark1-gof", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -2034,7 +2284,10 @@ output$`tutorial-exercise-markov-freeplay-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "markov-freeplay", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -2096,7 +2349,10 @@ output$`tutorial-exercise-magnolia-data-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "magnolia-data", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -2164,7 +2420,10 @@ output$`tutorial-exercise-magncov1-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "magncov1", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -2229,7 +2488,10 @@ output$`tutorial-exercise-magnracefreq-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "magnracefreq", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -2293,7 +2555,10 @@ output$`tutorial-exercise-magncov2-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "magncov2", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -2358,7 +2623,10 @@ output$`tutorial-exercise-magnstr-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "magnstr", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -2413,22 +2681,22 @@ learnr:::store_exercise_cache(structure(list(label = "magnstr", global_setup = s
  
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "gwq", question = structure("A model has a negative gwdegree coefficient. What is the safest reading?", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_8a8efdd", 
+"character")), answers = list(structure(list(id = "lnr_ans_1a9f2ac", 
     option = "The degrees are more spread out than the density alone gives: a few nodes have many ties.", 
     value = "The degrees are more spread out than the density alone gives: a few nodes have many ties.", 
     label = structure("The degrees are more spread out than the density alone gives: a few nodes have many ties.", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_9b3d9e9", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_da69f37", 
     option = "Preferential attachment made this network.", value = "Preferential attachment made this network.", 
     label = structure("Preferential attachment made this network.", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = structure("A model of one network cannot show the process that made it.", html = TRUE, class = c("html", 
     "character")), type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_2ba54df", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_43c25d3", 
     option = "Ties are spread evenly over the nodes.", value = "Ties are spread evenly over the nodes.", 
     label = structure("Ties are spread evenly over the nodes.", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = structure("That is the reading of a positive coefficient.", html = TRUE, class = c("html", 
     "character")), type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_d9b0dc0", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_fbf7888", 
     option = "Popular nodes avoid each other.", value = "Popular nodes avoid each other.", 
     label = structure("Popular nodes avoid each other.", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = structure("gwdegree counts the degrees of nodes, not ties between popular nodes.", html = TRUE, class = c("html", 
@@ -2440,7 +2708,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
 "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
 "character")), message = NULL, post_message = NULL), ids = list(
     answer = "gwq-answer", question = "gwq"), loading = NULL, 
-    random_answer_order = TRUE, allow_retry = TRUE, seed = 405421368.311211, 
+    random_answer_order = TRUE, allow_retry = TRUE, seed = 488027019.272745, 
     options = list()), class = c("learnr_radio", "tutorial_question"
 )), session = session)
 </script>
@@ -2448,24 +2716,24 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
 
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "gwdecayq", question = structure("A model has gwdegree(0.25, fixed = TRUE) with a positive coefficient. What does the term mostly change?", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_3011939", 
+"character")), answers = list(structure(list(id = "lnr_ans_e9c3b43", 
     option = "It makes isolates and nodes with one tie less common.", 
     value = "It makes isolates and nodes with one tie less common.", 
     label = structure("It makes isolates and nodes with one tie less common.", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_42c355e", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_1ca8f6e", 
     option = "It makes a few nodes collect most of the ties.", 
     value = "It makes a few nodes collect most of the ties.", 
     label = structure("It makes a few nodes collect most of the ties.", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = structure("That is the reading of a negative coefficient.", html = TRUE, class = c("html", 
     "character")), type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_35c9818", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_c24a69a", 
     option = "It changes the number of ties, not where they go.", 
     value = "It changes the number of ties, not where they go.", 
     label = structure("It changes the number of ties, not where they go.", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = structure("That is closer to what a large decay does, where the term comes close to the edges term.", html = TRUE, class = c("html", 
     "character")), type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_13c1ebf", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_5c77506", 
     option = "A higher decay would reverse the sign of the effect.", 
     value = "A higher decay would reverse the sign of the effect.", 
     label = structure("A higher decay would reverse the sign of the effect.", html = TRUE, class = c("html", 
@@ -2478,7 +2746,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
 "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
 "character")), message = NULL, post_message = NULL), ids = list(
     answer = "gwdecayq-answer", question = "gwdecayq"), loading = NULL, 
-    random_answer_order = TRUE, allow_retry = TRUE, seed = 2135610283.00553, 
+    random_answer_order = TRUE, allow_retry = TRUE, seed = 1473117434.81403, 
     options = list()), class = c("learnr_radio", "tutorial_question"
 )), session = session)
 </script>
@@ -2494,7 +2762,10 @@ output$`tutorial-exercise-gwsim-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "gwsim", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -2562,7 +2833,10 @@ output$`tutorial-exercise-gwdist-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "gwdist", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -2634,7 +2908,10 @@ output$`tutorial-exercise-magnattr-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "magnattr", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -2699,7 +2976,10 @@ output$`tutorial-exercise-magnfit-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "magnfit", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -2766,7 +3046,10 @@ output$`tutorial-exercise-magsim-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "magsim", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -2835,7 +3118,10 @@ output$`tutorial-exercise-flob-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "flob", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -2898,7 +3184,10 @@ output$`tutorial-exercise-flobgof-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "flobgof", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -2956,33 +3245,33 @@ learnr:::store_exercise_cache(structure(list(label = "flobgof", global_setup = s
  
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "dependq", question = structure("What kind of (statistical) dependencies do network analysts often consider?", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_ae24bf8", 
+"character")), answers = list(structure(list(id = "lnr_ans_9b051f4", 
     option = "Independence", value = "Independence", label = structure("Independence", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = structure("A model with full independence across observations would be considered too simplistic for network data.", html = TRUE, class = c("html", 
     "character")), type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_2b7809e", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_e613145", 
     option = "Dyad independence", value = "Dyad independence", 
     label = structure("Dyad independence", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_e44324", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_47dc2ef", 
     option = "Markov", value = "Markov", label = structure("Markov", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_66b0049", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_3768e22", 
     option = "Social circuit", value = "Social circuit", label = structure("Social circuit", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_a8665a4", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_2d62ec4", 
     option = "Partial conditional", value = "Partial conditional", 
     label = structure("Partial conditional", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_13742b9", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_9e9c0fc", 
     option = "Trade", value = "Trade", label = structure("Trade", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = structure("This is not a type of statistical dependency.", html = TRUE, class = c("html", 
     "character")), type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_866e2e9", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_b15b01f", 
     option = "Environment", value = "Environment", label = structure("Environment", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = structure("This is not a type of statistical dependency.", html = TRUE, class = c("html", 
     "character")), type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_6275e8", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_d1756c1", 
     option = "Health", value = "Health", label = structure("Health", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = structure("This is not a type of statistical dependency.", html = TRUE, class = c("html", 
     "character")), type = "literal"), class = c("tutorial_question_answer", 
@@ -2993,7 +3282,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
 "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
 "character")), message = NULL, post_message = NULL), ids = list(
     answer = "dependq-answer", question = "dependq"), loading = NULL, 
-    random_answer_order = TRUE, allow_retry = TRUE, seed = 1876288102.62629, 
+    random_answer_order = TRUE, allow_retry = TRUE, seed = 925312034.069118, 
     options = list()), class = c("learnr_checkbox", "tutorial_question"
 )), session = session)
 </script>
@@ -3009,7 +3298,10 @@ output$`tutorial-exercise-freeplay-output` <- renderUI({
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::store_exercise_cache(structure(list(label = "freeplay", global_setup = structure(c("library(manynet)", 
 "library(netrics)", "library(autograph)", "library(infernet)", 
-"library(ergm)", "library(learnr)", "data(florentine) # loads flomarriage and flobusiness data", 
+"library(ergm)", "library(learnr)", "# {ergm} shows {cli} progress bars (e.g. in gof()). Inside a running Shiny app", 
+"# {cli} picks its Shiny handler, which fails in exercises that have no session", 
+"# (\"Can only use Progress$new() inside a Shiny app\"). Turn progress bars off.", 
+"options(cli.progress_handlers_only = character())", "data(florentine) # loads flomarriage and flobusiness data", 
 "data(faux.magnolia.high) # loads the Magnolia high school data", 
 "flom.bern <- ergm(flomarriage ~ edges)", "flom.bern.gof <- gof(flom.bern,  GOF = ~ distance + degree + espartners)", 
 "magnolia <- as_network(to_giant(as_igraph(faux.magnolia.high)))", 
@@ -3067,9 +3359,10 @@ learnr:::store_exercise_cache(structure(list(label = "freeplay", global_setup = 
 <!--/html_preserve-->
 <!--html_preserve-->
 <script type="application/shiny-prerendered" data-context="execution_dependencies">
-{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["packages"]}},"value":[{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["packages","version"]},"class":{"type":"character","attributes":{},"value":["data.frame"]},"row.names":{"type":"integer","attributes":{},"value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126]}},"value":[{"type":"character","attributes":{},"value":["askpass","autograph","backports","base","boot","bslib","cachem","checkmate","cli","coda","codetools","compiler","crayon","datasets","DEoptimR","digest","dplyr","ergm","evaluate","farver","fastmap","fontawesome","fs","future","future.apply","generics","ggforce","ggplot2","ggraph","ggrepel","globals","glue","graphics","graphlayouts","grDevices","grid","gridExtra","gtable","htmltools","htmlwidgets","httpuv","igraph","infernet","jquerylib","jsonlite","knitr","labeling","later","lattice","learnr","lifecycle","listenv","litedown","lme4","lpSolveAPI","magrittr","manynet","manypkgs","markdown","MASS","Matrix","memoise","methods","migraph","mime","minqa","netrics","network","nlme","nloptr","NLP","otel","parallel","parallelly","patchwork","pdftools","pillar","pkgconfig","polyclip","promises","purrr","qpdf","R6","rbibutils","RColorBrewer","Rcpp","Rdpack","reformulas","remotes","renv","rlang","rle","rmarkdown","robustbase","rprojroot","rsconnect","rstudioapi","S7","sass","scales","shiny","slam","splines","statnet.common","stats","stringi","stringr","tibble","tidygraph","tidyr","tidyselect","tm","tools","trust","tweenr","usethis","utils","vctrs","viridis","viridisLite","whisker","withr","xfun","xml2","xtable","yaml"]},{"type":"character","attributes":{},"value":["1.2.1","1.3.0","1.5.1","4.6.1","1.3-32","0.12.0","1.1.0","2.3.4","3.6.6","0.19-4.1","0.2-20","4.6.1","1.5.3","4.6.1","1.2-2","0.6.39","1.2.1","4.12.0","1.0.5","2.1.2","1.2.0","0.5.3","2.1.0","1.82.0","1.21.0","0.1.4","0.5.0","4.0.3","2.2.2","0.9.8","0.20.0","1.8.1","4.6.1","1.2.5","4.6.1","4.6.1","2.3.1","0.3.6","0.5.9","1.6.4","1.6.17","2.3.4","0.7.0","0.1.4","2.0.0","1.52","0.4.3","1.4.8","0.23-1","0.11.6","1.0.5","1.1.0","1.0","2.1-0","5.5.2.0-17.15","2.0.5","2.5.0","0.4.0","2.1","7.3-66","1.7-6","2.0.1","4.6.1","2.0.0","0.13","1.2.8","1.2.0","1.20.0","3.1-172","2.2.1","0.3-3","0.3.0","4.6.1","1.50.0","1.3.2","3.9.1","1.11.1","2.0.3","1.10-7","1.5.0","1.2.2","1.4.1","2.6.1","2.4.1","1.1-3","1.1.2","2.6.6","0.4.4","2.5.0.9000","1.3.1","1.3.0","0.10.0","2.32","0.99-7","2.1.1","1.11.2","0.19.0","0.2.2","0.4.10","1.4.0","1.14.0","0.1-56","4.6.1","4.13.0","4.6.1","1.8.9","1.6.0","3.3.1","1.3.1","1.3.2","1.2.1","0.7-18","4.6.1","0.1-9","2.0.3","3.2.2","4.6.1","0.7.3","0.6.5","0.4.3","0.4.1","3.0.3","0.62","1.6.0","1.8-8","2.3.12"]}]}]}
+{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["packages"]}},"value":[{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["packages","version"]},"class":{"type":"character","attributes":{},"value":["data.frame"]},"row.names":{"type":"integer","attributes":{},"value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125]}},"value":[{"type":"character","attributes":{},"value":["askpass","autograph","backports","base","boot","bslib","cachem","checkmate","cli","coda","codetools","compiler","crayon","datasets","DEoptimR","digest","dplyr","ergm","evaluate","farver","fastmap","fontawesome","fs","future","future.apply","generics","ggforce","ggplot2","ggraph","ggrepel","globals","glue","graphics","graphlayouts","grDevices","grid","gridExtra","gtable","htmltools","htmlwidgets","httpuv","igraph","infernet","jquerylib","jsonlite","knitr","labeling","later","lattice","learnr","lifecycle","listenv","litedown","lme4","lpSolveAPI","magrittr","manynet","manypkgs","markdown","MASS","Matrix","memoise","methods","mime","minqa","netrics","network","nlme","nloptr","NLP","otel","parallel","parallelly","patchwork","pdftools","pillar","pkgconfig","polyclip","promises","purrr","qpdf","R6","rbibutils","RColorBrewer","Rcpp","Rdpack","reformulas","remotes","rlang","rle","rmarkdown","robustbase","rprojroot","rsconnect","RSiena","rstudioapi","S7","sass","scales","shiny","slam","splines","statnet.common","stats","stringi","stringr","tibble","tidygraph","tidyr","tidyselect","tm","tools","trust","tweenr","usethis","utils","vctrs","viridis","viridisLite","whisker","withr","xfun","xml2","xtable","yaml"]},{"type":"character","attributes":{},"value":["1.2.1","1.3.0","1.5.1","4.6.1","1.3-32","0.12.0","1.1.0","2.3.4","3.6.6","0.19-4.1","0.2-20","4.6.1","1.5.3","4.6.1","1.2-2","0.6.39","1.2.1","4.12.0","1.0.5","2.1.2","1.2.0","0.5.3","2.1.0","1.82.0","1.21.0","0.1.4","0.5.0","4.0.3","2.2.2","0.9.8","0.20.0","1.8.1","4.6.1","1.2.5","4.6.1","4.6.1","2.3.1","0.3.6","0.5.9","1.6.4","1.6.17","2.3.4","0.7.1","0.1.4","2.0.0","1.52","0.4.3","1.4.8","0.23-1","0.11.6","1.0.5","1.1.0","1.0","2.1-0","5.5.2.0-17.15","2.0.5","2.5.0","0.4.0","2.1","7.3-66","1.7-6","2.0.1","4.6.1","0.13","1.2.8","1.2.0","1.20.0","3.1-172","2.2.1","0.3-3","0.3.0","4.6.1","1.50.0","1.3.2","3.9.1","1.11.1","2.0.3","1.10-7","1.5.0","1.2.2","1.4.1","2.6.1","2.4.1","1.1-3","1.1.2","2.6.6","0.4.4","2.5.0.9000","1.3.0","0.10.0","2.32","0.99-7","2.1.1","1.11.2","1.6.15","0.19.0","0.2.2","0.4.10","1.4.0","1.14.0","0.1-56","4.6.1","4.13.0","4.6.1","1.8.9","1.6.0","3.3.1","1.3.1","1.3.2","1.2.1","0.7-18","4.6.1","0.1-9","2.0.3","3.2.2","4.6.1","0.7.3","0.6.5","0.4.3","0.4.1","3.0.3","0.62","1.6.0","1.8-8","2.3.12"]}]}]}
 </script>
 <!--/html_preserve-->
+</div>
 </div>
 
 </article> <!-- topics -->

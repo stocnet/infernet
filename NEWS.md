@@ -2,7 +2,8 @@
 
 ## Tutorials
 
-- Fixed `gof()` exercises in "ERGMs" tutorial failing with "Can only use Progress$new() inside a Shiny app"
+- Added "Summary" sections to tutorials, including function overview and glossary
+- Fixed `gof()` in "ERGMs" tutorial failing with "Progress$new() inside a Shiny app"
 
 # infernet 0.7.0
 

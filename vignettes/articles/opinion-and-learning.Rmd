@@ -246,7 +246,8 @@ and compare the two plots.
 
 Another reason that disagreements last is that people listen only to
 those whose opinions are near enough to their own.
-(If you have ever left a dinner party early, you know this model.)
+(If you have ever made excuses to leave a dinner party early, you know this model:
+some people are just too different.)
 These are models of `r gloss("bounded confidence")`.
 `confidence` says how far apart two opinions can be
 for one node still to listen to the other.
@@ -362,7 +363,7 @@ graphr(to_time(irps_wwi, 1914))
 <span class="callout-label">**Try it yourself**:</span> This section includes an interactive quiz in the live tutorial — run `run_tute()` at the R console to try it.
 :::
 
-Note that only the DeGroot rule can yet use negative ties.
+Note that only the DeGroot rule can use negative ties currently.
 
 ## Who has influence?
 
@@ -584,7 +585,7 @@ A self-weight, a self-loop in the network, breaks the swing.
 Try `play_opinion(to_looped(create_ring(4)), c(1, 0, 1, 0))`,
 and see `to_influence()` for how the self-weight is set.
 
-## Glossary
+## Summary
 
 Where opinions end up depends on whom each node listens to, and how much.
 In the DeGroot model, a network that is strongly connected and aperiodic
@@ -604,7 +605,33 @@ but one that moves in small steps can move the whole window of acceptable opinio
 Finally, not every network settles:
 on a periodic network, opinions can swing for ever.
 
-Here are some of the terms that we have covered in this module:
+Along the way, you have learned to use these functions:
+
+| Function | What it does |
+|---|---|
+| `to_influence()` | (manynet) the share of attention that each node gives to each other node |
+| `is_connected()`, `is_aperiodic()` | (manynet) check the conditions for a DeGroot consensus |
+| `play_opinion()` | (manynet) plays a learning model from the nodes' first opinions |
+| `play_opinion(stubbornness = )` | (manynet) how strongly each node holds on to its first opinion |
+| `play_opinion(rule = , confidence = )` | (manynet) bounded confidence, with the `"hegselmann_krause"` or `"deffuant"` rule |
+| `sweep_opinion(vary = )` | plays a learning model over a range of settings |
+| `as_opinion()` | (manynet) the opinions of each node at each step |
+| `plot()` | (autograph) draws how the opinions move over the steps |
+| `net_by_convergence()` | (netrics) how fast a network moves towards its end opinions |
+| `node_in_roulette()` | (netrics) puts nodes into groups that are as diverse as possible |
+| `create_components()`, `create_explicit()`, `create_ring()` | (manynet) make groups, paths, and rings to play on |
+| `to_time()` | (manynet) gives a signed network at one moment |
+| `net_by_balance()` | (netrics) how structurally balanced a signed network is |
+| `node_by_influence()`, `node_by_opinion()` | (netrics) each node's influence on the end opinions, and each node's end opinion |
+| `node_by_eigenvector()`, `node_is_max()` | (netrics) compare influence with eigenvector centrality, and find the most influential node |
+| `to_looped()` | (manynet) lets each node also listen to itself |
+
+When you are ready, continue with the "Modelling with ERGMs" tutorial (see below).
+Run `run_tute()` at the console to see all available tutorials.
+
+### Glossary
+
+Here are some of the terms that we have covered in this tutorial:
 
 `r print_glossary()`
 
