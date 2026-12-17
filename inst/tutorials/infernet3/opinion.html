@@ -1066,8 +1066,8 @@ the swing. Try
 <code>play_opinion(to_looped(create_ring(4)), c(1, 0, 1, 0))</code>, and
 see <code>to_influence()</code> for how the self-weight is set.</p>
 </div>
-<div id="section-glossary" class="section level2">
-<h2>Glossary</h2>
+<div id="section-summary" class="section level2">
+<h2>Summary</h2>
 <p>Where opinions end up depends on whom each node listens to, and how
 much. In the DeGroot model, a network that is strongly connected and
 aperiodic always reaches a consensus, and how fast it gets there depends
@@ -1084,7 +1084,98 @@ it has most influence. A zealot too far from the others is not heard,
 but one that moves in small steps can move the whole window of
 acceptable opinions. Finally, not every network settles: on a periodic
 network, opinions can swing for ever.</p>
-<p>Here are some of the terms that we have covered in this module:</p>
+<p>Along the way, you have learned to use these functions:</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>to_influence()</code></td>
+<td>(manynet) the share of attention that each node gives to each other
+node</td>
+</tr>
+<tr class="even">
+<td><code>is_connected()</code>, <code>is_aperiodic()</code></td>
+<td>(manynet) check the conditions for a DeGroot consensus</td>
+</tr>
+<tr class="odd">
+<td><code>play_opinion()</code></td>
+<td>(manynet) plays a learning model from the nodes’ first opinions</td>
+</tr>
+<tr class="even">
+<td><code>play_opinion(stubbornness = )</code></td>
+<td>(manynet) how strongly each node holds on to its first opinion</td>
+</tr>
+<tr class="odd">
+<td><code>play_opinion(rule = , confidence = )</code></td>
+<td>(manynet) bounded confidence, with the
+<code>"hegselmann_krause"</code> or <code>"deffuant"</code> rule</td>
+</tr>
+<tr class="even">
+<td><code>sweep_opinion(vary = )</code></td>
+<td>plays a learning model over a range of settings</td>
+</tr>
+<tr class="odd">
+<td><code>as_opinion()</code></td>
+<td>(manynet) the opinions of each node at each step</td>
+</tr>
+<tr class="even">
+<td><code>plot()</code></td>
+<td>(autograph) draws how the opinions move over the steps</td>
+</tr>
+<tr class="odd">
+<td><code>net_by_convergence()</code></td>
+<td>(netrics) how fast a network moves towards its end opinions</td>
+</tr>
+<tr class="even">
+<td><code>node_in_roulette()</code></td>
+<td>(netrics) puts nodes into groups that are as diverse as
+possible</td>
+</tr>
+<tr class="odd">
+<td><code>create_components()</code>, <code>create_explicit()</code>,
+<code>create_ring()</code></td>
+<td>(manynet) make groups, paths, and rings to play on</td>
+</tr>
+<tr class="even">
+<td><code>to_time()</code></td>
+<td>(manynet) gives a signed network at one moment</td>
+</tr>
+<tr class="odd">
+<td><code>net_by_balance()</code></td>
+<td>(netrics) how structurally balanced a signed network is</td>
+</tr>
+<tr class="even">
+<td><code>node_by_influence()</code>,
+<code>node_by_opinion()</code></td>
+<td>(netrics) each node’s influence on the end opinions, and each node’s
+end opinion</td>
+</tr>
+<tr class="odd">
+<td><code>node_by_eigenvector()</code>, <code>node_is_max()</code></td>
+<td>(netrics) compare influence with eigenvector centrality, and find
+the most influential node</td>
+</tr>
+<tr class="even">
+<td><code>to_looped()</code></td>
+<td>(manynet) lets each node also listen to itself</td>
+</tr>
+</tbody>
+</table>
+<p>When you are ready, continue with the “Modelling with ERGMs” tutorial
+(see below). Run <code>run_tute()</code> at the console to see all
+available tutorials.</p>
+<div id="section-glossary" class="section level3">
+<h3>Glossary</h3>
+<p>Here are some of the terms that we have covered in this tutorial:</p>
 <dl>
 <dt>
 Aperiodic
@@ -1143,6 +1234,7 @@ A zealot is a fully stubborn node, with a stubbornness of 1, that never
 changes its opinion, however the others try to persuade it.
 </dd>
 </dl>
+</div>
 <div id="section-next-modelling-with-ergms" class="section level3">
 <h3>Next: Modelling with ERGMs</h3>
 <p>In this tutorial and the last, the network was given, and we asked
@@ -1269,10 +1361,10 @@ learnr:::store_exercise_cache(structure(list(label = "aperiod", global_setup = s
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "consens-interp", 
     question = structure("Based on these results, would you expect this network to converge to a consensus?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_c318954", 
+    "character")), answers = list(structure(list(id = "lnr_ans_81d93c8", 
         option = "No", value = "No", label = structure("No", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_4fcc366", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_c56699c", 
         option = "Yes", value = "Yes", label = structure("Yes", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = structure("A strongly connected, aperiodic network will converge to a single consensus.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
@@ -1284,29 +1376,29 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "consens-interp-answer", question = "consens-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 1113732197.48138, options = list()), class = c("learnr_radio", 
+    seed = 1054703604.50887, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
  
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "aperiod-interp", 
     question = structure("If every component were aperiodic, but there were two or more strongly connected components, what would happen?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_99e3700", 
+    "character")), answers = list(structure(list(id = "lnr_ans_a49ad6f", 
         option = "There would be no convergence", value = "There would be no convergence", 
         label = structure("There would be no convergence", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("Each component still settles.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_4d21da0", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_c2cb0d9", 
         option = "There would be convergence to a single consensus", 
         value = "There would be convergence to a single consensus", 
         label = structure("There would be convergence to a single consensus", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("Not in general: each group that listens to no one outside it settles on its own value.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_d3f0310", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_73a2cdc", 
         option = "There would be convergence", value = "There would be convergence", 
         label = structure("There would be convergence", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_d2f9223", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_ef5b8bd", 
         option = "Each group that listens only to itself would reach its own consensus, and the others would end in between", 
         value = "Each group that listens only to itself would reach its own consensus, and the others would end in between", 
         label = structure("Each group that listens only to itself would reach its own consensus, and the others would end in between", html = TRUE, class = c("html", 
@@ -1320,7 +1412,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "aperiod-interp-answer", question = "aperiod-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 838939378.609338, options = list()), class = c("learnr_checkbox", 
+    seed = 1649883598.23171, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
 
@@ -1389,27 +1481,27 @@ learnr:::store_exercise_cache(structure(list(label = "degroot", global_setup = s
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "degroot-interp", 
     question = structure("What are some true statements about these results?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_2422fbd", 
+    "character")), answers = list(structure(list(id = "lnr_ans_6acca80", 
         option = "Some nodes revise their beliefs more than others.", 
         value = "Some nodes revise their beliefs more than others.", 
         label = structure("Some nodes revise their beliefs more than others.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_d05252a", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_ac98624", 
         option = "There seems to be a consensus.", value = "There seems to be a consensus.", 
         label = structure("There seems to be a consensus.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_b20b7dd", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_4e177b8", 
         option = "It takes more than two steps to reach consensus.", 
         value = "It takes more than two steps to reach consensus.", 
         label = structure("It takes more than two steps to reach consensus.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_f885d5e", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_8937936", 
         option = "One node never updates their belief beyond their initial belief.", 
         value = "One node never updates their belief beyond their initial belief.", 
         label = structure("One node never updates their belief beyond their initial belief.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("All nodes in this network eventually update their beliefs.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_ce61114", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_7342541", 
         option = "I would get the same shared belief if I reran the code.", 
         value = "I would get the same shared belief if I reran the code.", 
         label = structure("I would get the same shared belief if I reran the code.", html = TRUE, class = c("html", 
@@ -1423,7 +1515,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "degroot-interp-answer", question = "degroot-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 862746534.098252, options = list()), class = c("learnr_checkbox", 
+    seed = 434336742.297746, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
  
@@ -1491,23 +1583,23 @@ learnr:::store_exercise_cache(structure(list(label = "convergence", global_setup
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "convergence-interp", 
     question = structure("Which statements are true?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_1c29922", 
+    "character")), answers = list(structure(list(id = "lnr_ans_aa95005", 
         option = "In a complete network, every node listens to every other node, so the opinions settle almost at once.", 
         value = "In a complete network, every node listens to every other node, so the opinions settle almost at once.", 
         label = structure("In a complete network, every node listens to every other node, so the opinions settle almost at once.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_63a6382", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_e54c38", 
         option = "On a ring of 31, each node listens only to its two neighbours, so an opinion takes many steps to travel around it.", 
         value = "On a ring of 31, each node listens only to its two neighbours, so an opinion takes many steps to travel around it.", 
         label = structure("On a ring of 31, each node listens only to its two neighbours, so an opinion takes many steps to travel around it.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_84e3762", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_a35c2fa", 
         option = "On a ring of 32, the opinions can swing back and forth for ever, because every cycle has an even length.", 
         value = "On a ring of 32, the opinions can swing back and forth for ever, because every cycle has an even length.", 
         label = structure("On a ring of 32, the opinions can swing back and forth for ever, because every cycle has an even length.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = structure("Such a network is periodic, so DeGroot learning need not settle.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_41bdf46", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_3b64966", 
         option = "A ring is not connected.", value = "A ring is not connected.", 
         label = structure("A ring is not connected.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("A ring is connected: every node can reach every other node.", html = TRUE, class = c("html", 
@@ -1520,7 +1612,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "convergence-interp-answer", question = "convergence-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 2142419553.50236, options = list()), class = c("learnr_checkbox", 
+    seed = 939919034.062316, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
 
@@ -1589,17 +1681,17 @@ learnr:::store_exercise_cache(structure(list(label = "path", global_setup = stru
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "path-interp", 
     question = structure("Where do the opinions end with a stubbornness of 0.5 for every node?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_6b88d21", 
+    "character")), answers = list(structure(list(id = "lnr_ans_d88bffb", 
         option = "0.25, 0.5, and 0.75", value = "0.25, 0.5, and 0.75", 
         label = structure("0.25, 0.5, and 0.75", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = structure("Each end node is pulled half to B and half to its own first opinion.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_894ad66", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_3862502", 
         option = "0.5, 0.5, and 0.5", value = "0.5, 0.5, and 0.5", 
         label = structure("0.5, 0.5, and 0.5", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("That is where they end with no stubbornness.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_68c8beb", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_5295bbd", 
         option = "0, 0.5, and 1", value = "0, 0.5, and 1", label = structure("0, 0.5, and 1", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("That would be a stubbornness of 1, where no node moves.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
@@ -1611,7 +1703,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "path-interp-answer", question = "path-interp"), 
     loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
-    seed = 2045215897.54762, options = list()), class = c("learnr_radio", 
+    seed = 907517723.077404, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
  
@@ -1679,17 +1771,17 @@ learnr:::store_exercise_cache(structure(list(label = "stubborn", global_setup = 
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "stubborn-interp", 
     question = structure("Which statements are true?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_f6e8701", 
+    "character")), answers = list(structure(list(id = "lnr_ans_b171e83", 
         option = "One fully stubborn node pulls everyone else to its first opinion.", 
         value = "One fully stubborn node pulls everyone else to its first opinion.", 
         label = structure("One fully stubborn node pulls everyone else to its first opinion.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_40d1cb8", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_4bb66d", 
         option = "Where every node is a little stubborn, the opinions settle apart.", 
         value = "Where every node is a little stubborn, the opinions settle apart.", 
         label = structure("Where every node is a little stubborn, the opinions settle apart.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_9b4b4f8", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_ff1e0df", 
         option = "Stubbornness stops the opinions from settling.", 
         value = "Stubbornness stops the opinions from settling.", 
         label = structure("Stubbornness stops the opinions from settling.", html = TRUE, class = c("html", 
@@ -1703,7 +1795,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "stubborn-interp-answer", question = "stubborn-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 1325031210.88298, options = list()), class = c("learnr_checkbox", 
+    seed = 2128769865.00871, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
 
@@ -1774,12 +1866,12 @@ learnr:::store_exercise_cache(structure(list(label = "hk", global_setup = struct
 
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "hk-interp", question = structure("What does a narrower confidence do?", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_9520225", 
+"character")), answers = list(structure(list(id = "lnr_ans_6bd9b31", 
     option = "It splits the opinions into more clusters, which no longer listen to each other.", 
     value = "It splits the opinions into more clusters, which no longer listen to each other.", 
     label = structure("It splits the opinions into more clusters, which no longer listen to each other.", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_2120a9", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_d395885", 
     option = "It makes the opinions reach one consensus faster.", 
     value = "It makes the opinions reach one consensus faster.", 
     label = structure("It makes the opinions reach one consensus faster.", html = TRUE, class = c("html", 
@@ -1792,7 +1884,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
 "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
 "character")), message = NULL, post_message = NULL), ids = list(
     answer = "hk-interp-answer", question = "hk-interp"), loading = NULL, 
-    random_answer_order = FALSE, allow_retry = TRUE, seed = 1228134234.42811, 
+    random_answer_order = FALSE, allow_retry = TRUE, seed = 1349644668.37152, 
     options = list()), class = c("learnr_radio", "tutorial_question"
 )), session = session)
 </script>
@@ -1867,18 +1959,18 @@ learnr:::store_exercise_cache(structure(list(label = "deffuant", global_setup = 
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "deffuant-interp", 
     question = structure("How does the Deffuant rule differ from the Hegselmann–Krause rule?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_12ac9", 
+    "character")), answers = list(structure(list(id = "lnr_ans_ff0d083", 
         option = "Only one pair of nodes meets at each step, so it takes many more steps.", 
         value = "Only one pair of nodes meets at each step, so it takes many more steps.", 
         label = structure("Only one pair of nodes meets at each step, so it takes many more steps.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_f7fd96e", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_b9e43d8", 
         option = "The result can change each time it is played, unless a seed is set.", 
         value = "The result can change each time it is played, unless a seed is set.", 
         label = structure("The result can change each time it is played, unless a seed is set.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = structure("So the plot shows a band over the 10 runs of each setting.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_841e6e3", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_4716661", 
         option = "It does not use `confidence`.", value = "It does not use `confidence`.", 
         label = structure("It does not use <code>confidence<\u002fcode>.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("Both rules use <code>confidence<\u002fcode>.", html = TRUE, class = c("html", 
@@ -1891,7 +1983,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "deffuant-interp-answer", question = "deffuant-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 1886819582.12138, options = list()), class = c("learnr_checkbox", 
+    seed = 1953843023.09017, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
 
@@ -1974,24 +2066,24 @@ learnr:::store_exercise_cache(structure(list(label = "diverse", global_setup = s
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "diverse-interp", 
     question = structure("Which statements are true?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_9c841d7", 
+    "character")), answers = list(structure(list(id = "lnr_ans_9c9ec04", 
         option = "With DeGroot learning, the diverse groups reach about the same conclusion as each other.", 
         value = "With DeGroot learning, the diverse groups reach about the same conclusion as each other.", 
         label = structure("With DeGroot learning, the diverse groups reach about the same conclusion as each other.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = structure("Each diverse group averages a wide range of opinions, so each ends near the mean of all.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_9695116", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_1113d3", 
         option = "With DeGroot learning, the groups of like minds each keep a different conclusion.", 
         value = "With DeGroot learning, the groups of like minds each keep a different conclusion.", 
         label = structure("With DeGroot learning, the groups of like minds each keep a different conclusion.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_8f3b15", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_3233f9f", 
         option = "With bounded confidence, the diverse groups break into many clusters.", 
         value = "With bounded confidence, the diverse groups break into many clusters.", 
         label = structure("With bounded confidence, the diverse groups break into many clusters.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = structure("Members of a diverse group are too far apart to listen to each other. A wider confidence brings some of them back together.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_f45e653", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_ff420dd", 
         option = "Diversity always helps a group to agree.", 
         value = "Diversity always helps a group to agree.", label = structure("Diversity always helps a group to agree.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("It helps only where the members listen to opinions far from their own.", html = TRUE, class = c("html", 
@@ -2004,7 +2096,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "diverse-interp-answer", question = "diverse-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 2135901271.50539, options = list()), class = c("learnr_checkbox", 
+    seed = 381069922.82255, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
  
@@ -2073,17 +2165,17 @@ learnr:::store_exercise_cache(structure(list(label = "wwi", global_setup = struc
  
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "wwi-interp", question = structure("Why do the opinions split into two camps in 1914, but not in 1890?", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_18b8df5", 
+"character")), answers = list(structure(list(id = "lnr_ans_44a06cc", 
     option = "In 1914 the powers form two blocs, with alliances inside and enmities between, so the network is balanced.", 
     value = "In 1914 the powers form two blocs, with alliances inside and enmities between, so the network is balanced.", 
     label = structure("In 1914 the powers form two blocs, with alliances inside and enmities between, so the network is balanced.", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_81b2fa4", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_8a78f91", 
     option = "In 1914 there are more negative ties.", value = "In 1914 there are more negative ties.", 
     label = structure("In 1914 there are more negative ties.", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = structure("The number of negative ties is not what matters, but whether they divide the network into two camps.", html = TRUE, class = c("html", 
     "character")), type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_cad065b", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_5262867", 
     option = "In 1890 the powers had no enmities.", value = "In 1890 the powers had no enmities.", 
     label = structure("In 1890 the powers had no enmities.", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = structure("Look at the ties of 1890: there are enmities, but they do not divide the powers into two camps.", html = TRUE, class = c("html", 
@@ -2095,7 +2187,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
 "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
 "character")), message = NULL, post_message = NULL), ids = list(
     answer = "wwi-interp-answer", question = "wwi-interp"), loading = NULL, 
-    random_answer_order = TRUE, allow_retry = TRUE, seed = 421027391.803944, 
+    random_answer_order = TRUE, allow_retry = TRUE, seed = 749221541.151116, 
     options = list()), class = c("learnr_radio", "tutorial_question"
 )), session = session)
 </script>
@@ -2165,17 +2257,17 @@ learnr:::store_exercise_cache(structure(list(label = "influence", global_setup =
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "influence-interp", 
     question = structure("Which statements are true?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_899a19a", 
+    "character")), answers = list(structure(list(id = "lnr_ans_5519c8c", 
         option = "The two measures agree closely, and give the same most central node.", 
         value = "The two measures agree closely, and give the same most central node.", 
         label = structure("The two measures agree closely, and give the same most central node.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_3c905ec", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_5cba8f", 
         option = "The two measures can order the other nodes differently.", 
         value = "The two measures can order the other nodes differently.", 
         label = structure("The two measures can order the other nodes differently.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_1a0f6be", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_b5998b3", 
         option = "The two measures are the same.", value = "The two measures are the same.", 
         label = structure("The two measures are the same.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("Eigenvector centrality uses the adjacency matrix; influence uses the matrix of whom each node listens to, where each row sums to 1.", html = TRUE, class = c("html", 
@@ -2188,7 +2280,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "influence-interp-answer", question = "influence-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 637996054.70291, options = list()), class = c("learnr_checkbox", 
+    seed = 1892595280.61869, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
  
@@ -2317,18 +2409,18 @@ learnr:::store_exercise_cache(structure(list(label = "wisdom", global_setup = st
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "wisdom-interp", 
     question = structure("Which crowd is the wisest after it talks?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_1e3fb06", 
+    "character")), answers = list(structure(list(id = "lnr_ans_8ca95d7", 
         option = "The complete network, because every node has the same small influence.", 
         value = "The complete network, because every node has the same small influence.", 
         label = structure("The complete network, because every node has the same small influence.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_274dd38", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_dddcec8", 
         option = "The star, because the centre hears every estimate.", 
         value = "The star, because the centre hears every estimate.", 
         label = structure("The star, because the centre hears every estimate.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("The centre has about a third of all influence, so its own error counts for a third of the error of the consensus.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_9b909be", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_1720eed", 
         option = "All three, because they all reach a consensus.", 
         value = "All three, because they all reach a consensus.", 
         label = structure("All three, because they all reach a consensus.", html = TRUE, class = c("html", 
@@ -2342,7 +2434,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "wisdom-interp-answer", question = "wisdom-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 1121595013.47772, options = list()), class = c("learnr_radio", 
+    seed = 73551361.96575, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
 
@@ -2420,18 +2512,18 @@ learnr:::store_exercise_cache(structure(list(label = "egalitarian", global_setup
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "egalitarian-interp", 
     question = structure("Which statements are true?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_e2f173", 
+    "character")), answers = list(structure(list(id = "lnr_ans_27de4d6", 
         option = "In the random network, the crowd is wiser after it talks more often than not.", 
         value = "In the random network, the crowd is wiser after it talks more often than not.", 
         label = structure("In the random network, the crowd is wiser after it talks more often than not.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_7801101", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_16538b4", 
         option = "In the star, the crowd is wiser after it talks less often than not.", 
         value = "In the star, the crowd is wiser after it talks less often than not.", 
         label = structure("In the star, the crowd is wiser after it talks less often than not.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = structure("The centre has most of the influence, so the crowd follows it, whether it is accurate or not.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_2f60880", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_9b2ea46", 
         option = "Where the accurate nodes are stubborn, talking always helps.", 
         value = "Where the accurate nodes are stubborn, talking always helps.", 
         label = structure("Where the accurate nodes are stubborn, talking always helps.", html = TRUE, class = c("html", 
@@ -2445,7 +2537,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "egalitarian-interp-answer", question = "egalitarian-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 2019390017.05965, options = list()), class = c("learnr_checkbox", 
+    seed = 692286034.177629, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
  
@@ -2520,17 +2612,17 @@ learnr:::store_exercise_cache(structure(list(label = "zealot", global_setup = st
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "zealot-interp", 
     question = structure("Which statements are true?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_337ec9c", 
+    "character")), answers = list(structure(list(id = "lnr_ans_feb990c", 
         option = "A zealot with more influence moves the network further from the truth.", 
         value = "A zealot with more influence moves the network further from the truth.", 
         label = structure("A zealot with more influence moves the network further from the truth.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_373e972", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_c03bf74", 
         option = "A zealot with little influence does almost no harm here.", 
         value = "A zealot with little influence does almost no harm here.", 
         label = structure("A zealot with little influence does almost no harm here.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_a9c4401", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_fbe976e", 
         option = "Where no other node is stubborn, a zealot has no effect.", 
         value = "Where no other node is stubborn, a zealot has no effect.", 
         label = structure("Where no other node is stubborn, a zealot has no effect.", html = TRUE, class = c("html", 
@@ -2544,7 +2636,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "zealot-interp-answer", question = "zealot-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 1796689818.66335, options = list()), class = c("learnr_checkbox", 
+    seed = 771230478.140868, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
 
@@ -2690,17 +2782,17 @@ learnr:::store_exercise_cache(structure(list(label = "overton", global_setup = s
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "overton-interp", 
     question = structure("Which statements are true?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_c367d7b", 
+    "character")), answers = list(structure(list(id = "lnr_ans_5cf24a8", 
         option = "A zealot that jumps to 1 is outside every window, so no one moves.", 
         value = "A zealot that jumps to 1 is outside every window, so no one moves.", 
         label = structure("A zealot that jumps to 1 is outside every window, so no one moves.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_22bc899", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_b89d614", 
         option = "A zealot that moves in small steps stays inside the window, and the window follows it.", 
         value = "A zealot that moves in small steps stays inside the window, and the window follows it.", 
         label = structure("A zealot that moves in small steps stays inside the window, and the window follows it.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_b1bc818", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_1809613", 
         option = "The others end at 1 because they are stubborn.", 
         value = "The others end at 1 because they are stubborn.", 
         label = structure("The others end at 1 because they are stubborn.", html = TRUE, class = c("html", 
@@ -2714,7 +2806,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "overton-interp-answer", question = "overton-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 50274903.4765889, options = list()), class = c("learnr_checkbox", 
+    seed = 1512654254.79562, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
  
@@ -2781,17 +2873,17 @@ learnr:::store_exercise_cache(structure(list(label = "swing", global_setup = str
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "swing-interp", 
     question = structure("Why do the opinions on the ring of four never settle?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_12ff90", 
+    "character")), answers = list(structure(list(id = "lnr_ans_a2e2735", 
         option = "Every cycle of the ring of four has an even length, so the opinions swap between the two halves at each step.", 
         value = "Every cycle of the ring of four has an even length, so the opinions swap between the two halves at each step.", 
         label = structure("Every cycle of the ring of four has an even length, so the opinions swap between the two halves at each step.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_5bd392", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_ff686ae", 
         option = "The ring of four is not connected.", value = "The ring of four is not connected.", 
         label = structure("The ring of four is not connected.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("It is connected, but it is not aperiodic.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_e355d85", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_2f45f47", 
         option = "The opinions are too far apart.", value = "The opinions are too far apart.", 
         label = structure("The opinions are too far apart.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("The DeGroot rule has no bounded confidence.", html = TRUE, class = c("html", 
@@ -2804,7 +2896,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "swing-interp-answer", question = "swing-interp"), 
     loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
-    seed = 1796861166.66327, options = list()), class = c("learnr_radio", 
+    seed = 1823283351.65097, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
 </p>
@@ -2815,7 +2907,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
 <!--/html_preserve-->
 <!--html_preserve-->
 <script type="application/shiny-prerendered" data-context="execution_dependencies">
-{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["packages"]}},"value":[{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["packages","version"]},"class":{"type":"character","attributes":{},"value":["data.frame"]},"row.names":{"type":"integer","attributes":{},"value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91]}},"value":[{"type":"character","attributes":{},"value":["autograph","backports","base","bslib","cachem","checkmate","cli","coda","codetools","compiler","datasets","digest","dplyr","evaluate","farver","fastmap","fontawesome","future","future.apply","generics","ggforce","ggplot2","ggraph","ggrepel","globals","glue","graphics","graphlayouts","grDevices","grid","gridExtra","gtable","htmltools","htmlwidgets","httpuv","igraph","infernet","jquerylib","jsonlite","knitr","later","lattice","learnr","lifecycle","listenv","litedown","magrittr","manynet","markdown","MASS","memoise","methods","mime","netrics","network","otel","parallel","parallelly","patchwork","pillar","pkgconfig","polyclip","promises","purrr","R6","RColorBrewer","Rcpp","rlang","rmarkdown","rprojroot","rstudioapi","S7","sass","scales","shiny","statnet.common","stats","tibble","tidygraph","tidyr","tidyselect","tools","tweenr","utils","vctrs","viridis","viridisLite","withr","xfun","xtable","yaml"]},{"type":"character","attributes":{},"value":["1.3.0","1.5.1","4.6.1","0.12.0","1.1.0","2.3.4","3.6.6","0.19-4.1","0.2-20","4.6.1","4.6.1","0.6.39","1.2.1","1.0.5","2.1.2","1.2.0","0.5.3","1.82.0","1.21.0","0.1.4","0.5.0","4.0.3","2.2.2","0.9.8","0.20.0","1.8.1","4.6.1","1.2.5","4.6.1","4.6.1","2.3.1","0.3.6","0.5.9","1.6.4","1.6.17","2.3.4","0.7.0","0.1.4","2.0.0","1.52","1.4.8","0.23-1","0.11.6","1.0.5","1.1.0","1.0","2.0.5","2.5.0","2.1","7.3-66","2.0.1","4.6.1","0.13","1.2.0","1.20.0","0.3.0","4.6.1","1.50.0","1.3.2","1.11.1","2.0.3","1.10-7","1.5.0","1.2.2","2.6.1","1.1-3","1.1.2","1.3.0","2.32","2.1.1","0.19.0","0.2.2","0.4.10","1.4.0","1.14.0","4.13.0","4.6.1","3.3.1","1.3.1","1.3.2","1.2.1","4.6.1","2.0.3","4.6.1","0.7.3","0.6.5","0.4.3","3.0.3","0.62","1.8-8","2.3.12"]}]}]}
+{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["packages"]}},"value":[{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["packages","version"]},"class":{"type":"character","attributes":{},"value":["data.frame"]},"row.names":{"type":"integer","attributes":{},"value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118]}},"value":[{"type":"character","attributes":{},"value":["askpass","autograph","backports","base","boot","bslib","cachem","checkmate","cli","coda","codetools","compiler","crayon","datasets","digest","dplyr","evaluate","farver","fastmap","fontawesome","fs","future","future.apply","generics","ggforce","ggplot2","ggraph","ggrepel","globals","glue","graphics","graphlayouts","grDevices","grid","gridExtra","gtable","htmltools","htmlwidgets","httpuv","igraph","infernet","jquerylib","jsonlite","knitr","later","lattice","learnr","lifecycle","listenv","litedown","lme4","magrittr","manynet","manypkgs","markdown","MASS","Matrix","memoise","methods","mime","minqa","netrics","network","nlme","nloptr","NLP","otel","parallel","parallelly","patchwork","pdftools","pillar","pkgconfig","polyclip","promises","purrr","qpdf","R6","rbibutils","RColorBrewer","Rcpp","Rdpack","reformulas","remotes","rlang","rmarkdown","rprojroot","rsconnect","RSiena","rstudioapi","S7","sass","scales","shiny","slam","splines","statnet.common","stats","stringi","stringr","tibble","tidygraph","tidyr","tidyselect","tm","tools","tweenr","usethis","utils","vctrs","viridis","viridisLite","whisker","withr","xfun","xml2","xtable","yaml"]},{"type":"character","attributes":{},"value":["1.2.1","1.3.0","1.5.1","4.6.1","1.3-32","0.12.0","1.1.0","2.3.4","3.6.6","0.19-4.1","0.2-20","4.6.1","1.5.3","4.6.1","0.6.39","1.2.1","1.0.5","2.1.2","1.2.0","0.5.3","2.1.0","1.82.0","1.21.0","0.1.4","0.5.0","4.0.3","2.2.2","0.9.8","0.20.0","1.8.1","4.6.1","1.2.5","4.6.1","4.6.1","2.3.1","0.3.6","0.5.9","1.6.4","1.6.17","2.3.4","0.7.1","0.1.4","2.0.0","1.52","1.4.8","0.23-1","0.11.6","1.0.5","1.1.0","1.0","2.1-0","2.0.5","2.5.0","0.4.0","2.1","7.3-66","1.7-6","2.0.1","4.6.1","0.13","1.2.8","1.2.0","1.20.0","3.1-172","2.2.1","0.3-3","0.3.0","4.6.1","1.50.0","1.3.2","3.9.1","1.11.1","2.0.3","1.10-7","1.5.0","1.2.2","1.4.1","2.6.1","2.4.1","1.1-3","1.1.2","2.6.6","0.4.4","2.5.0.9000","1.3.0","2.32","2.1.1","1.11.2","1.6.15","0.19.0","0.2.2","0.4.10","1.4.0","1.14.0","0.1-56","4.6.1","4.13.0","4.6.1","1.8.9","1.6.0","3.3.1","1.3.1","1.3.2","1.2.1","0.7-18","4.6.1","2.0.3","3.2.2","4.6.1","0.7.3","0.6.5","0.4.3","0.4.1","3.0.3","0.62","1.6.0","1.8-8","2.3.12"]}]}]}
 </script>
 <!--/html_preserve-->
 </div>

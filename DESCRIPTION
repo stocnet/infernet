@@ -1,11 +1,11 @@
 Package: infernet
 Title: Inferential Models for Many Different Types of Networks
-Version: 0.7.0
+Version: 0.7.1
 Description: Tools for testing and modelling network data.
    Provides conditional uniform graph and quadratic assignment procedure
    tests of network statistics, and multiple regression quadratic assignment
-   procedure (MRQAP) models (Krackhardt 1988
-   <doi:10.1016/0378-8733(88)90004-4>; Dekker, Krackhardt, and Snijders 2007
+   procedure (MRQAP) models (Krackhardt (1988)
+   <doi:10.1016/0378-8733(88)90004-4>; Dekker, Krackhardt, and Snijders (2007)
    <doi:10.1007/s11336-007-9016-1>) for a range of families,
    with random and fixed effects, missing data, and cognitive social structures.
    Built on the 'manynet' package, all functions operate with matrices,

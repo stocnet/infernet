@@ -110,6 +110,29 @@ if (window.hljs) {
 
 <article class="topics" id="learnr-tutorial-content">
 
+<style>
+html { font-size: 115%; }
+.callout {
+  border-left: 3px solid #5775B1;
+  padding: 0.1em 1em;
+  margin: 1.2em 0;
+}
+.callout-label { color: #5775B1; }
+.page-toc { font-style: italic; }
+.page-toc-link { color: #5775B1; cursor: pointer; text-decoration: underline; }
+.tutorialTitle { color: #5775B1 !important; }
+#tutorial-topic .nav-link { color: #5775B1 !important; }
+.section a:not(.btn) { color: #5775B1; }
+.section a:not(.btn):hover { color: #465E8E; }
+.btn-tutorial-run,
+.btn-tutorial-run:hover,
+.btn-tutorial-run:focus,
+.btn-tutorial-run:active {
+  background-color: #5775B1;
+  border-color: #5775B1;
+  color: #fff;
+}
+</style>
 <div id="section-this-tutorial" class="section level2">
 <h2>This tutorial</h2>
 <p>This tutorial introduces several contagion or diffusion processes and
@@ -2066,9 +2089,152 @@ exposure, thresholds, and adopter categories in observed data. As the
 doctors showed, a pattern that looks like contagion can also come from
 outside the network.</li>
 </ul>
+<p>Along the way, you have learned to use these functions:</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>create_lattice()</code>, <code>create_ring()</code>,
+<code>generate_random()</code>, <code>generate_scalefree()</code>,
+<code>generate_smallworld()</code>,
+<code>generate_configuration()</code></td>
+<td>(manynet) make networks of contrasting structure to diffuse on</td>
+</tr>
+<tr class="even">
+<td><code>play_diffusion()</code></td>
+<td>(manynet) plays one diffusion on a network</td>
+</tr>
+<tr class="odd">
+<td><code>play_diffusion(seeds = , threshold = , transmissibility = )</code></td>
+<td>(manynet) where it starts, how many (or what share of) contacts a
+node needs, and the chance of passing on</td>
+</tr>
+<tr class="even">
+<td><code>play_diffusion(recovery = , waning = , onset = , immune = )</code></td>
+<td>(manynet) compartmental models: recovery, waning immunity, a latent
+period, and vaccinated nodes</td>
+</tr>
+<tr class="odd">
+<td><code>play_diffusion(background = , prevalence = )</code></td>
+<td>(manynet) adoption from outside the network, or from how common
+adoption already is</td>
+</tr>
+<tr class="even">
+<td><code>play_diffusion(attribute = , compartments = , transitions = )</code></td>
+<td>(manynet) models of your own, with named states and a table of moves
+between them</td>
+</tr>
+<tr class="odd">
+<td><code>play_diffusions(times = , control = )</code></td>
+<td>plays many diffusions, reproducibly with a <code>seed</code> and in
+parallel with <code>ncores</code></td>
+</tr>
+<tr class="even">
+<td><code>sweep_diffusion(vary = )</code></td>
+<td>plays diffusions over a range of settings, such as thresholds or
+seeding strategies</td>
+</tr>
+<tr class="odd">
+<td><code>as_changelist()</code>, <code>as_diffusion()</code></td>
+<td>(manynet) the events of a diffusion, and its summary at each
+step</td>
+</tr>
+<tr class="even">
+<td><code>graphr()</code>, <code>graphs()</code>,
+<code>grapht()</code></td>
+<td>(autograph) graph the outcome, the stages, or an animation of a
+diffusion</td>
+</tr>
+<tr class="odd">
+<td><code>plot()</code></td>
+<td>(autograph) draws a diffusion’s adoption curve, or simulations
+against an <code>observed</code> diffusion</td>
+</tr>
+<tr class="even">
+<td><code>net_by_infection_complete()</code>,
+<code>net_by_infection_total()</code></td>
+<td>(netrics) when the whole network is infected, and what share of it
+is ever infected</td>
+</tr>
+<tr class="odd">
+<td><code>net_by_tipping()</code></td>
+<td>(netrics) the smallest share of seeds that brings the whole network
+over</td>
+</tr>
+<tr class="even">
+<td><code>net_by_reproduction()</code>,
+<code>net_by_immunity()</code></td>
+<td>(netrics) the reproduction number, and the share to vaccinate for
+herd immunity</td>
+</tr>
+<tr class="odd">
+<td><code>tie_by_width()</code>, <code>tie_is_long()</code></td>
+<td>(netrics) how wide the bridge of each tie is, and which ties are
+long</td>
+</tr>
+<tr class="even">
+<td><code>node_by_contagion()</code></td>
+<td>(netrics) how far a complex contagion travels from each node</td>
+</tr>
+<tr class="odd">
+<td><code>node_is_random()</code>, <code>node_is_max()</code>,
+<code>node_is_min()</code>, <code>node_is_neighbor()</code></td>
+<td>(netrics) choose nodes to seed or to vaccinate</td>
+</tr>
+<tr class="even">
+<td><code>node_is_independent()</code>, <code>node_is_cutpoint()</code>,
+<code>node_is_core()</code>, <code>node_is_fold()</code>,
+<code>node_is_mentor()</code></td>
+<td>(netrics) other strategies for choosing nodes to seed</td>
+</tr>
+<tr class="odd">
+<td><code>node_by_neighbours_degree()</code></td>
+<td>(netrics) the mean degree of each node’s contacts, for acquaintance
+vaccination</td>
+</tr>
+<tr class="even">
+<td><code>test_distributions()</code></td>
+<td>permutation test of whether two sets of simulated diffusions come
+from the same model</td>
+</tr>
+<tr class="odd">
+<td><code>bind_changes()</code></td>
+<td>(manynet) adds observed adoptions to a network as a diffusion</td>
+</tr>
+<tr class="even">
+<td><code>test_gof()</code></td>
+<td>goodness of fit of a model’s simulations to an observed
+diffusion</td>
+</tr>
+<tr class="odd">
+<td><code>node_by_adopt_threshold()</code></td>
+<td>(netrics) the share of each node’s contacts that adopted before it
+did</td>
+</tr>
+<tr class="even">
+<td><code>node_in_adopter()</code></td>
+<td>(netrics) sorts adopters into adopter categories by when they
+adopted</td>
+</tr>
+<tr class="odd">
+<td><code>to_influence()</code>, <code>to_proximity()</code></td>
+<td>(manynet) weight each node’s contacts, or measure how alike two
+nodes’ ties are</td>
+</tr>
+</tbody>
+</table>
 <div id="section-glossary" class="section level3">
 <h3>Glossary</h3>
-<p>Here are some of the terms that we have covered in this module:</p>
+<p>Here are some of the terms that we have covered in this tutorial:</p>
 <dl>
 <dt>
 Adopter Category
@@ -2770,11 +2936,11 @@ learnr:::store_exercise_cache(structure(list(label = "completeinfection", global
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "struct-interp", 
     question = structure("Does the structure of the network matter for whether and when a diffusion process completes?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_b17a141", 
+    "character")), answers = list(structure(list(id = "lnr_ans_b219c0c", 
         option = "No", value = "No", label = structure("No", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("Take a closer look at the <code>net_by_infection_complete()<\u002fcode> results. Are they all the same?", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_3ad59f3", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_c37f111", 
         option = "Yes", value = "Yes", label = structure("Yes", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = structure("We can see that the different structures have varying outcomes in terms of when the diffusion completes.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
@@ -2786,7 +2952,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "struct-interp-answer", question = "struct-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 1992006856.5724, options = list()), class = c("learnr_radio", 
+    seed = 1624882626.74336, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
 
@@ -2915,23 +3081,23 @@ learnr:::store_exercise_cache(structure(list(label = "complex", global_setup = s
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "complex-interp", 
     question = structure("For which seed/threshold combinations was there complete infection?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_7437170", 
+    "character")), answers = list(structure(list(id = "lnr_ans_36c844e", 
         option = "one seed and threshold = 1", value = "one seed and threshold = 1", 
         label = structure("one seed and threshold = 1", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_2bcbd38", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_73a80c6", 
         option = "one seed and threshold = 2", value = "one seed and threshold = 2", 
         label = structure("one seed and threshold = 2", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_ce75d4f", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_b55f391", 
         option = "adjacent seeds and threshold = 2", value = "adjacent seeds and threshold = 2", 
         label = structure("adjacent seeds and threshold = 2", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_ed0ef29", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_12e2ebd", 
         option = "seeds apart and threshold = 1", value = "seeds apart and threshold = 1", 
         label = structure("seeds apart and threshold = 1", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_2bfa7e4", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_73246a7", 
         option = "seeds apart and threshold = 2", value = "seeds apart and threshold = 2", 
         label = structure("seeds apart and threshold = 2", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
@@ -2943,7 +3109,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "complex-interp-answer", question = "complex-interp"), 
     loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
-    seed = 1284975775.90164, options = list()), class = c("learnr_checkbox", 
+    seed = 673807514.186234, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
  
@@ -3012,18 +3178,18 @@ learnr:::store_exercise_cache(structure(list(label = "sfcomplex", global_setup =
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "sfcomplex-interp", 
     question = structure("Why does a complex contagion struggle on a scale-free network, even with several seeds?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_7bb9233", 
+    "character")), answers = list(structure(list(id = "lnr_ans_4f5da4a", 
         option = "Most nodes have only one or two ties, so few of them can ever see two adopters.", 
         value = "Most nodes have only one or two ties, so few of them can ever see two adopters.", 
         label = structure("Most nodes have only one or two ties, so few of them can ever see two adopters.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_c0a228a", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_9372d05", 
         option = "The hubs adopt first and pass it on to everyone.", 
         value = "The hubs adopt first and pass it on to everyone.", 
         label = structure("The hubs adopt first and pass it on to everyone.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("A hub has many ties, but it needs two adopters among them, and the seeds are rarely next to it.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_fa0df0d", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_75d90e0", 
         option = "A scale-free network is not connected.", value = "A scale-free network is not connected.", 
         label = structure("A scale-free network is not connected.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("This one is connected; the problem is the reinforcement, not the paths.", html = TRUE, class = c("html", 
@@ -3036,7 +3202,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "sfcomplex-interp-answer", question = "sfcomplex-interp"), 
     loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
-    seed = 1855197130.63611, options = list()), class = c("learnr_radio", 
+    seed = 955406541.055104, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
 
@@ -3104,10 +3270,10 @@ learnr:::store_exercise_cache(structure(list(label = "sfprop", global_setup = st
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "sfprop-interp", 
     question = structure("Does the threshold proportion matter?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_6825fb1", 
+    "character")), answers = list(structure(list(id = "lnr_ans_f859908", 
         option = "Yes", value = "Yes", label = structure("Yes", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_bf2daa7", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_c03fd2b", 
         option = "No", value = "No", label = structure("No", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
     "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
@@ -3118,7 +3284,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "sfprop-interp-answer", question = "sfprop-interp"), 
     loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
-    seed = 17646937.4917825, options = list()), class = c("learnr_radio", 
+    seed = 1480733740.31048, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
  
@@ -3383,17 +3549,17 @@ learnr:::store_exercise_cache(structure(list(label = "cascades", global_setup = 
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "cascades-interp", 
     question = structure("Why does the cascade spread faster than the fixed gate with the same chance?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_4cc1c78", 
+    "character")), answers = list(structure(list(id = "lnr_ans_f85db07", 
         option = "Each infected neighbour gives the node another chance to adopt.", 
         value = "Each infected neighbour gives the node another chance to adopt.", 
         label = structure("Each infected neighbour gives the node another chance to adopt.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_6f2af0b", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_eb9c40e", 
         option = "The cascade has a lower threshold.", value = "The cascade has a lower threshold.", 
         label = structure("The cascade has a lower threshold.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("Both models need only one infected neighbour.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_85febf9", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_a8b1eb0", 
         option = "The cascade uses a different network.", value = "The cascade uses a different network.", 
         label = structure("The cascade uses a different network.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("Both models play on <code>ison_lawfirm<\u002fcode>.", html = TRUE, class = c("html", 
@@ -3406,7 +3572,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "cascades-interp-answer", question = "cascades-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 690479157.178471, options = list()), class = c("learnr_radio", 
+    seed = 889825935.585642, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
 
@@ -3476,12 +3642,12 @@ learnr:::store_exercise_cache(structure(list(label = "widebridges", global_setup
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "widebridges-interp", 
     question = structure("Is the node with the highest degree also the best place to start a complex contagion?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_5fa47a7", 
+    "character")), answers = list(structure(list(id = "lnr_ans_d00d76c", 
         option = "Not always: a complex contagion needs a neighbourhood with wide bridges to the rest of the network.", 
         value = "Not always: a complex contagion needs a neighbourhood with wide bridges to the rest of the network.", 
         label = structure("Not always: a complex contagion needs a neighbourhood with wide bridges to the rest of the network.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_4ecac6d", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_d8f8212", 
         option = "Yes, because a node with more ties always reaches more nodes.", 
         value = "Yes, because a node with more ties always reaches more nodes.", 
         label = structure("Yes, because a node with more ties always reaches more nodes.", html = TRUE, class = c("html", 
@@ -3495,7 +3661,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "widebridges-interp-answer", question = "widebridges-interp"), 
     loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
-    seed = 2062464934.53959, options = list()), class = c("learnr_radio", 
+    seed = 592862350.723927, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
  
@@ -3570,25 +3736,25 @@ learnr:::store_exercise_cache(structure(list(label = "clustered", global_setup =
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "clustered-interp", 
     question = structure("Which statements are true?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_f875a26", 
+    "character")), answers = list(structure(list(id = "lnr_ans_8191ba1", 
         option = "The simple contagion completes faster in the random network.", 
         value = "The simple contagion completes faster in the random network.", 
         label = structure("The simple contagion completes faster in the random network.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = structure("The long ties give short paths, and one adopter is enough to cross them.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_4adf4c", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_87d6124", 
         option = "The complex contagion stops near its seeds in the random network.", 
         value = "The complex contagion stops near its seeds in the random network.", 
         label = structure("The complex contagion stops near its seeds in the random network.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = structure("Few nodes there have three neighbours that have adopted.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_fe92fec", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_361d277", 
         option = "The complex contagion completes in the clustered network, but more slowly.", 
         value = "The complex contagion completes in the clustered network, but more slowly.", 
         label = structure("The complex contagion completes in the clustered network, but more slowly.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = structure("Each step, the overlapping neighbourhoods give the next nodes the reinforcement they need.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_ea309c", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_1f5b1c8", 
         option = "Clustering slows every contagion.", value = "Clustering slows every contagion.", 
         label = structure("Clustering slows every contagion.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("It slows a simple contagion, but a complex contagion needs it.", html = TRUE, class = c("html", 
@@ -3601,7 +3767,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "clustered-interp-answer", question = "clustered-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 2059034797.54119, options = list()), class = c("learnr_checkbox", 
+    seed = 1140858716.96875, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
 
@@ -3669,10 +3835,10 @@ learnr:::store_exercise_cache(structure(list(label = "ring2", global_setup = str
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "ring2-interp", 
     question = structure("Do you see any differences in infection?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_e258165", 
+    "character")), answers = list(structure(list(id = "lnr_ans_12421c7", 
         option = "Yes", value = "Yes", label = structure("Yes", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_41edcd6", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_7fdae3f", 
         option = "No", value = "No", label = structure("No", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = structure("It doesn’t matter where the innovation is seeded", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
@@ -3684,7 +3850,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "ring2-interp-answer", question = "ring2-interp"), 
     loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
-    seed = 1157532270.46098, options = list()), class = c("learnr_radio", 
+    seed = 1432042946.33315, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
  
@@ -3813,12 +3979,12 @@ learnr:::store_exercise_cache(structure(list(label = "ring4", global_setup = str
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "ring4-interp", 
     question = structure("Do you see any differences from the four seeds next to one another?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_7fd5e51", 
+    "character")), answers = list(structure(list(id = "lnr_ans_8ce284d", 
         option = "Yes: seeds spread around the ring reach everyone sooner, because they start several fronts.", 
         value = "Yes: seeds spread around the ring reach everyone sooner, because they start several fronts.", 
         label = structure("Yes: seeds spread around the ring reach everyone sooner, because they start several fronts.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_68aff15", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_3e4e077", 
         option = "No: four seeds are four seeds.", value = "No: four seeds are four seeds.", 
         label = structure("No: four seeds are four seeds.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("Compare when each diffusion completes.", html = TRUE, class = c("html", 
@@ -3831,7 +3997,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "ring4-interp-answer", question = "ring4-interp"), 
     loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
-    seed = 2011425783.56336, options = list()), class = c("learnr_radio", 
+    seed = 1509213365.79722, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
 
@@ -3908,11 +4074,11 @@ learnr:::store_exercise_cache(structure(list(label = "lattice", global_setup = s
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "lattice-interp", 
     question = structure("Do you see any differences?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_3a91ee1", 
+    "character")), answers = list(structure(list(id = "lnr_ans_284f75e", 
         option = "Yes", value = "Yes", label = structure("Yes", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = structure("From the middle, the diffusion spreads in every direction at once, so it reaches every node in fewer steps.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_dacad8a", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_389de28", 
         option = "No", value = "No", label = structure("No", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("Compare the steps until every node is infected (<code>toa<\u002fcode>).", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
@@ -3924,7 +4090,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "lattice-interp-answer", question = "lattice-interp"), 
     loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
-    seed = 1062201715.00537, options = list()), class = c("learnr_radio", 
+    seed = 1008851931.53022, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
  
@@ -4060,19 +4226,19 @@ learnr:::store_exercise_cache(structure(list(label = "scale", global_setup = str
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "mindeg-interp", 
     question = structure("The minimum-degree seeds often win this race. Is that a fair comparison?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_6a0e444", 
+    "character")), answers = list(structure(list(id = "lnr_ans_2df9290", 
         option = "No: `node_is_min()` marks every node with the lowest degree, so that run has many more seeds.", 
         value = "No: `node_is_min()` marks every node with the lowest degree, so that run has many more seeds.", 
         label = structure("No: <code>node_is_min()<\u002fcode> marks every node with the lowest degree, so that run has many more seeds.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = structure("Count them with <code>sum(node_is_min(node_by_degree(sf)))<\u002fcode>. For a fair race, give every strategy the same number of seeds.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_452fd1d", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_e6b1fcd", 
         option = "Yes: low-degree nodes are the best seeds.", 
         value = "Yes: low-degree nodes are the best seeds.", 
         label = structure("Yes: low-degree nodes are the best seeds.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("Count the seeds in each run first.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_b72bbf9", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_1728a0a", 
         option = "Yes: each run has one seed.", value = "Yes: each run has one seed.", 
         label = structure("Yes: each run has one seed.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("<code>node_is_min()<\u002fcode> can mark many nodes at once.", html = TRUE, class = c("html", 
@@ -4085,7 +4251,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "mindeg-interp-answer", question = "mindeg-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 1618514344.24632, options = list()), class = c("learnr_radio", 
+    seed = 372890919.326359, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
 
@@ -4154,18 +4320,18 @@ learnr:::store_exercise_cache(structure(list(label = "clusterseed", global_setup
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "clusterseed-interp", 
     question = structure("Why does the contagion from the spread seeds stop?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_89263b2", 
+    "character")), answers = list(structure(list(id = "lnr_ans_281d49e", 
         option = "No node outside the seeds has two seeds among its neighbours.", 
         value = "No node outside the seeds has two seeds among its neighbours.", 
         label = structure("No node outside the seeds has two seeds among its neighbours.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_4bf6c91", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_c9be96e", 
         option = "The spread seeds are in a different component.", 
         value = "The spread seeds are in a different component.", 
         label = structure("The spread seeds are in a different component.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("The ring has one component.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_255f1f1", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_9b7f45f", 
         option = "Four seeds are too few for any contagion.", 
         value = "Four seeds are too few for any contagion.", 
         label = structure("Four seeds are too few for any contagion.", html = TRUE, class = c("html", 
@@ -4179,7 +4345,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "clusterseed-interp-answer", question = "clusterseed-interp"), 
     loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
-    seed = 1715546157.20114, options = list()), class = c("learnr_radio", 
+    seed = 1664867395.72474, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
  
@@ -4380,23 +4546,23 @@ learnr:::store_exercise_cache(structure(list(label = "tipping", global_setup = s
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "tipping-interp", 
     question = structure("Which statements are true?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_d0bacd6", 
+    "character")), answers = list(structure(list(id = "lnr_ans_d5aeb50", 
         option = "Below the tipping point, only the committed minority changes.", 
         value = "Below the tipping point, only the committed minority changes.", 
         label = structure("Below the tipping point, only the committed minority changes.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_58cfeec", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_5db96e9", 
         option = "Above the tipping point, everybody changes.", 
         value = "Above the tipping point, everybody changes.", 
         label = structure("Above the tipping point, everybody changes.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_da48457", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_b6d166e", 
         option = "Where the resistances vary more, a smaller minority is enough.", 
         value = "Where the resistances vary more, a smaller minority is enough.", 
         label = structure("Where the resistances vary more, a smaller minority is enough.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = structure("The least resistant people change first, and each change brings others over their resistance.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_8a841ad", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_248f51c", 
         option = "The tipping point is always at a quarter of the group.", 
         value = "The tipping point is always at a quarter of the group.", 
         label = structure("The tipping point is always at a quarter of the group.", html = TRUE, class = c("html", 
@@ -4410,7 +4576,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "tipping-interp-answer", question = "tipping-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 804415503.125415, options = list()), class = c("learnr_checkbox", 
+    seed = 2051993885.04447, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
 
@@ -4479,23 +4645,23 @@ learnr:::store_exercise_cache(structure(list(label = "bass", global_setup = stru
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "bass-interp", 
     question = structure("Which statements are true?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_e2cac7d", 
+    "character")), answers = list(structure(list(id = "lnr_ans_6e3ebac", 
         option = "With only innovation, the number of new adopters is highest at the start and then falls.", 
         value = "With only innovation, the number of new adopters is highest at the start and then falls.", 
         label = structure("With only innovation, the number of new adopters is highest at the start and then falls.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = structure("Each step, the same share of the remaining susceptible nodes adopts.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_b082e60", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_6fb9b16", 
         option = "With only imitation, the curve starts slowly, because there are few adopters to imitate.", 
         value = "With only imitation, the curve starts slowly, because there are few adopters to imitate.", 
         label = structure("With only imitation, the curve starts slowly, because there are few adopters to imitate.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_aef1ab4", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_3b8e123", 
         option = "With only innovation, the network does not matter.", 
         value = "With only innovation, the network does not matter.", 
         label = structure("With only innovation, the network does not matter.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_7a652ed", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_8984844", 
         option = "Innovation needs at least one seed.", value = "Innovation needs at least one seed.", 
         label = structure("Innovation needs at least one seed.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("A background adoption needs no infected contact.", html = TRUE, class = c("html", 
@@ -4508,7 +4674,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "bass-interp-answer", question = "bass-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 102897373.452085, options = list()), class = c("learnr_checkbox", 
+    seed = 967445960.549498, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
  
@@ -4763,10 +4929,10 @@ learnr:::store_exercise_cache(structure(list(label = "sirs", global_setup = stru
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "sirs-interp", 
     question = structure("Does the process reach a reasonably stable state?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_e737ece", 
+    "character")), answers = list(structure(list(id = "lnr_ans_572d3ad", 
         option = "Yes", value = "Yes", label = structure("Yes", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_688b781", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_42aecad", 
         option = "No", value = "No", label = structure("No", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
     "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
@@ -4777,7 +4943,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "sirs-interp-answer", question = "sirs-interp"), 
     loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
-    seed = 795302516.629658, options = list()), class = c("learnr_radio", 
+    seed = 1571644450.76815, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
 
@@ -4848,19 +5014,19 @@ learnr:::store_exercise_cache(structure(list(label = "sirstimes-solution", globa
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "sirstimes-interp", 
     question = structure("Select the true statements", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_214770e", 
+    "character")), answers = list(structure(list(id = "lnr_ans_7035a36", 
         option = "In most runs, the contagion settles at a level where some nodes are always infected.", 
         value = "In most runs, the contagion settles at a level where some nodes are always infected.", 
         label = structure("In most runs, the contagion settles at a level where some nodes are always infected.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = structure("This is an endemic state: new infections balance recoveries.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_fe0237", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_e634673", 
         option = "A contagion with waning immunity can never die out.", 
         value = "A contagion with waning immunity can never die out.", 
         label = structure("A contagion with waning immunity can never die out.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("In some runs, all the infected nodes recover before they pass it on, and it dies out. Count how many runs end with no infected node.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_4fbbf54", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_5bf648e", 
         option = "Because immunity wanes, there are always some susceptible nodes once the contagion settles.", 
         value = "Because immunity wanes, there are always some susceptible nodes once the contagion settles.", 
         label = structure("Because immunity wanes, there are always some susceptible nodes once the contagion settles.", html = TRUE, class = c("html", 
@@ -4873,7 +5039,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "sirstimes-interp-answer", question = "sirstimes-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 595812037.722553, options = list()), class = c("learnr_checkbox", 
+    seed = 1161951858.45892, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
  
@@ -5011,16 +5177,16 @@ learnr:::store_exercise_cache(structure(list(label = "r0", global_setup = struct
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "r0-interp", 
     question = structure("Select any true statements you can make about this R-nought result:", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_ff556a3", 
+    "character")), answers = list(structure(list(id = "lnr_ans_49098d9", 
         option = "An epidemic is likely to occur.", value = "An epidemic is likely to occur.", 
         label = structure("An epidemic is likely to occur.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_b35f918", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_c844b09", 
         option = "There are not enough seed nodes to start an epidemic.", 
         value = "There are not enough seed nodes to start an epidemic.", 
         label = structure("There are not enough seed nodes to start an epidemic.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_b041728", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_7ce6408", 
         option = "Most nodes get infected.", value = "Most nodes get infected.", 
         label = structure("Most nodes get infected.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
@@ -5032,7 +5198,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "r0-interp-answer", question = "r0-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 837932137.109807, options = list()), class = c("learnr_checkbox", 
+    seed = 1304995353.39231, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
 
@@ -5040,17 +5206,17 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "stymie-interp", 
     question = structure("Let’s review our options. What can we do to stymie this disease?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_25e1ab3", 
+    "character")), answers = list(structure(list(id = "lnr_ans_d6137c2", 
         option = "Reduce the number of susceptible people", value = "Reduce the number of susceptible people", 
         label = structure("Reduce the number of susceptible people", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = structure("Yes, let’s vaccinate!", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_e4a5c0b", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_5088d20", 
         option = "Reduce recovery time", value = "Reduce recovery time", 
         label = structure("Reduce recovery time", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = structure("Yes, let’s medicate!", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_7d658aa", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_bb7ddfc", 
         option = "Reduce the transmission rate", value = "Reduce the transmission rate", 
         label = structure("Reduce the transmission rate", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = structure("Yes, let’s try and change behaviour!", html = TRUE, class = c("html", 
@@ -5063,7 +5229,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "stymie-interp-answer", question = "stymie-interp"), 
     loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
-    seed = 1303969796.39279, options = list()), class = c("learnr_checkbox", 
+    seed = 787360457.133357, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
  
@@ -5341,17 +5507,17 @@ learnr:::store_exercise_cache(structure(list(label = "acquaintance", global_setu
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "acquaintance-interp", 
     question = structure("Which statements are true?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_10c991f", 
+    "character")), answers = list(structure(list(id = "lnr_ans_16c122e", 
         option = "Vaccinating the hubs stops the most infections.", 
         value = "Vaccinating the hubs stops the most infections.", 
         label = structure("Vaccinating the hubs stops the most infections.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_366c84", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_7d9daa", 
         option = "Acquaintances do better than random nodes, without a map of the network.", 
         value = "Acquaintances do better than random nodes, without a map of the network.", 
         label = structure("Acquaintances do better than random nodes, without a map of the network.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_10e64ef", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_5cc6192", 
         option = "Every strategy vaccinates a different number of nodes.", 
         value = "Every strategy vaccinates a different number of nodes.", 
         label = structure("Every strategy vaccinates a different number of nodes.", html = TRUE, class = c("html", 
@@ -5365,7 +5531,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "acquaintance-interp-answer", question = "acquaintance-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 1639120890.23672, options = list()), class = c("learnr_checkbox", 
+    seed = 299770594.860408, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
 
@@ -5563,18 +5729,18 @@ learnr:::store_exercise_cache(structure(list(label = "voter", global_setup = str
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "voter-interp", 
     question = structure("Hundreds of blogs switch, but the shares of the two leanings change little. Why?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_c0eebf0", 
+    "character")), answers = list(structure(list(id = "lnr_ans_ef1cc0b", 
         option = "Blogs switch in both directions, so most switches cancel out.", 
         value = "Blogs switch in both directions, so most switches cancel out.", 
         label = structure("Blogs switch in both directions, so most switches cancel out.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_34abf90", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_35b1f4c", 
         option = "The voter model cannot change a node twice.", 
         value = "The voter model cannot change a node twice.", 
         label = structure("The voter model cannot change a node twice.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("A node can switch at every step.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_8c7e172", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_b595fae", 
         option = "No blog switches.", value = "No blog switches.", 
         label = structure("No blog switches.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("Look at <code>as_changelist(blogs_diff)<\u002fcode>: many blogs switch.", html = TRUE, class = c("html", 
@@ -5587,7 +5753,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "voter-interp-answer", question = "voter-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 791595895.131384, options = list()), class = c("learnr_radio", 
+    seed = 1787213785.66776, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
  
@@ -5667,18 +5833,18 @@ learnr:::store_exercise_cache(structure(list(label = "majority", global_setup = 
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "majority-interp", 
     question = structure("Why do so few blogs switch in the majority model?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_6a2eae2", 
+    "character")), answers = list(structure(list(id = "lnr_ans_55bccfd", 
         option = "Most blogs are linked mostly by blogs of their own leaning, so no majority pulls them away.", 
         value = "Most blogs are linked mostly by blogs of their own leaning, so no majority pulls them away.", 
         label = structure("Most blogs are linked mostly by blogs of their own leaning, so no majority pulls them away.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_b5ccfdd", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_3a3f3f8", 
         option = "The majority model is slower, so it needs more steps.", 
         value = "The majority model is slower, so it needs more steps.", 
         label = structure("The majority model is slower, so it needs more steps.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("Try more steps: the count hardly grows, because the blogs have settled.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_9084c88", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_ca810c0", 
         option = "A blog in the majority model can switch only once.", 
         value = "A blog in the majority model can switch only once.", 
         label = structure("A blog in the majority model can switch only once.", html = TRUE, class = c("html", 
@@ -5692,7 +5858,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "majority-interp-answer", question = "majority-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 569191310.23495, options = list()), class = c("learnr_radio", 
+    seed = 1064283706.0044, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
 
@@ -5761,18 +5927,18 @@ learnr:::store_exercise_cache(structure(list(label = "direction", global_setup =
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "direction-interp", 
     question = structure("A blogger reads the blogs that they link to. Which direction follows this flow of ideas?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_25eef8a", 
+    "character")), answers = list(structure(list(id = "lnr_ans_c26d03a", 
         option = "`\"out\"`: a blog is exposed by the infected blogs that it links to.", 
         value = "`\"out\"`: a blog is exposed by the infected blogs that it links to.", 
         label = structure("<code>&quot;out&quot;<\u002fcode>: a blog is exposed by the infected blogs that it links to.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_94d1070", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_345038d", 
         option = "`\"in\"`: a blog is exposed by the infected blogs that link to it.", 
         value = "`\"in\"`: a blog is exposed by the infected blogs that link to it.", 
         label = structure("<code>&quot;in&quot;<\u002fcode>: a blog is exposed by the infected blogs that link to it.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("A link to a blog does not mean that the blogger reads the blog that links to them.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_43148dd", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_d2e27d2", 
         option = "`\"all\"`: direction does not matter for blogs.", 
         value = "`\"all\"`: direction does not matter for blogs.", 
         label = structure("<code>&quot;all&quot;<\u002fcode>: direction does not matter for blogs.", html = TRUE, class = c("html", 
@@ -5786,7 +5952,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "direction-interp-answer", question = "direction-interp"), 
     loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
-    seed = 1772777524.67449, options = list()), class = c("learnr_radio", 
+    seed = 698329634.674815, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
  
@@ -5922,17 +6088,17 @@ learnr:::store_exercise_cache(structure(list(label = "testdistrib", global_setup
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "testdistrib-interp", 
     question = structure("What does a small p-value here tell us?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_dcb252", 
+    "character")), answers = list(structure(list(id = "lnr_ans_11cc94f", 
         option = "That the two models make different adoption curves on this network.", 
         value = "That the two models make different adoption curves on this network.", 
         label = structure("That the two models make different adoption curves on this network.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_6bf84a4", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_51c18c7", 
         option = "That the complex contagion is the true model.", 
         value = "That the complex contagion is the true model.", 
         label = structure("That the complex contagion is the true model.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_c6cb29a", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_e136eef", 
         option = "That the simple contagion completes faster in every run.", 
         value = "That the simple contagion completes faster in every run.", 
         label = structure("That the simple contagion completes faster in every run.", html = TRUE, class = c("html", 
@@ -5946,7 +6112,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "testdistrib-interp-answer", question = "testdistrib-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 107188888.950086, options = list()), class = c("learnr_radio", 
+    seed = 799722466.6276, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
 
@@ -6154,18 +6320,18 @@ learnr:::store_exercise_cache(structure(list(label = "testgof", global_setup = s
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "testgof-interp", 
     question = structure("Which statements are true?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_cc9f678", 
+    "character")), answers = list(structure(list(id = "lnr_ans_a357e4e", 
         option = "A small p-value means that the model does not make diffusions like the observed one.", 
         value = "A small p-value means that the model does not make diffusions like the observed one.", 
         label = structure("A small p-value means that the model does not make diffusions like the observed one.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_fe939d9", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_90f9cf2", 
         option = "A large p-value proves that the model made the observed diffusion.", 
         value = "A large p-value proves that the model made the observed diffusion.", 
         label = structure("A large p-value proves that the model made the observed diffusion.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("A large p-value only means that we cannot reject the model; other models may fit too.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_433c7a1", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_3d00846", 
         option = "More simulations give a more precise p-value.", 
         value = "More simulations give a more precise p-value.", 
         label = structure("More simulations give a more precise p-value.", html = TRUE, class = c("html", 
@@ -6178,7 +6344,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "testgof-interp-answer", question = "testgof-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 507720120.263574, options = list()), class = c("learnr_checkbox", 
+    seed = 676978590.684757, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
  
@@ -6252,12 +6418,12 @@ learnr:::store_exercise_cache(structure(list(label = "envelope", global_setup = 
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "envelope-interp", 
     question = structure("Where do the contagion models miss the observed adoption?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_9feba21", 
+    "character")), answers = list(structure(list(id = "lnr_ans_b7627b", 
         option = "The doctors adopted faster at the start than a contagion from 11 adopters can explain.", 
         value = "The doctors adopted faster at the start than a contagion from 11 adopters can explain.", 
         label = structure("The doctors adopted faster at the start than a contagion from 11 adopters can explain.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_377c05", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_305898a", 
         option = "The models adopt too fast at the start.", value = "The models adopt too fast at the start.", 
         label = structure("The models adopt too fast at the start.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("Look at where the red line is above the grey band.", html = TRUE, class = c("html", 
@@ -6270,7 +6436,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "envelope-interp-answer", question = "envelope-interp"), 
     loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
-    seed = 1316474029.88697, options = list()), class = c("learnr_radio", 
+    seed = 1833760987.64609, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
 
@@ -6413,19 +6579,19 @@ learnr:::store_exercise_cache(structure(list(label = "thresholds", global_setup 
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "thresholds-interp", 
     question = structure("About a quarter of the doctors adopted when none of their contacts had. What does this suggest?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_bc5133e", 
+    "character")), answers = list(structure(list(id = "lnr_ans_85e3863", 
         option = "Some adoption came from outside the network, such as from the marketing of the drug.", 
         value = "Some adoption came from outside the network, such as from the marketing of the drug.", 
         label = structure("Some adoption came from outside the network, such as from the marketing of the drug.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = structure("This agrees with the marketing finding above, and with a <code>background<\u002fcode> chance in the free play above.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_f51b843", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_ba83560", 
         option = "These doctors had the lowest resistance of all doctors.", 
         value = "These doctors had the lowest resistance of all doctors.", 
         label = structure("These doctors had the lowest resistance of all doctors.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("A threshold of zero only says that no contact had adopted; it does not say why the doctor adopted.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_fcccfbf", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_4711d47", 
         option = "The network does not matter for any doctor.", 
         value = "The network does not matter for any doctor.", 
         label = structure("The network does not matter for any doctor.", html = TRUE, class = c("html", 
@@ -6439,7 +6605,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "thresholds-interp-answer", question = "thresholds-interp"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 1269579334.90881, options = list()), class = c("learnr_radio", 
+    seed = 410144389.809012, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
  
@@ -6514,18 +6680,18 @@ learnr:::store_exercise_cache(structure(list(label = "adopters", global_setup = 
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "adopters-interp", 
     question = structure("Some laggards have a low threshold. What does this mean?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_adb575f", 
+    "character")), answers = list(structure(list(id = "lnr_ans_aa25cb6", 
         option = "They adopted late in the system, but early in their own network: their contacts were late too.", 
         value = "They adopted late in the system, but early in their own network: their contacts were late too.", 
         label = structure("They adopted late in the system, but early in their own network: their contacts were late too.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_c02a6a1", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_8362edd", 
         option = "They resisted the innovation more than the other doctors.", 
         value = "They resisted the innovation more than the other doctors.", 
         label = structure("They resisted the innovation more than the other doctors.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("A low threshold means that they adopted when few of their contacts had.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_683c9cc", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_763999a", 
         option = "They have no contacts.", value = "They have no contacts.", 
         label = structure("They have no contacts.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("A doctor with no contacts has a threshold of 0, but so does a doctor whose contacts had not adopted.", html = TRUE, class = c("html", 
@@ -6538,7 +6704,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "adopters-interp-answer", question = "adopters-interp"), 
     loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
-    seed = 865435415.597, options = list()), class = c("learnr_radio", 
+    seed = 390534000.318143, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
 
@@ -6610,18 +6776,18 @@ learnr:::store_exercise_cache(structure(list(label = "burt", global_setup = stru
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "burt-interp", 
     question = structure("In these data and with this measure, which month goes more with a doctor’s own month?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_7877b80", 
+    "character")), answers = list(structure(list(id = "lnr_ans_e37473f", 
         option = "The mean month of the doctors they ask for advice.", 
         value = "The mean month of the doctors they ask for advice.", 
         label = structure("The mean month of the doctors they ask for advice.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_9219c1", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_cc39715", 
         option = "The mean month of the doctors in the same position.", 
         value = "The mean month of the doctors in the same position.", 
         label = structure("The mean month of the doctors in the same position.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("Compare the two correlations.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_6b57699", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_6cb07be", 
         option = "Neither, because both correlations are zero.", 
         value = "Neither, because both correlations are zero.", 
         label = structure("Neither, because both correlations are zero.", html = TRUE, class = c("html", 
@@ -6635,7 +6801,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "burt-interp-answer", question = "burt-interp"), 
     loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
-    seed = 2143324656.00194, options = list()), class = c("learnr_radio", 
+    seed = 804450009.625399, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
 </p>
@@ -6646,7 +6812,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
 <!--/html_preserve-->
 <!--html_preserve-->
 <script type="application/shiny-prerendered" data-context="execution_dependencies">
-{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["packages"]}},"value":[{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["packages","version"]},"class":{"type":"character","attributes":{},"value":["data.frame"]},"row.names":{"type":"integer","attributes":{},"value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120]}},"value":[{"type":"character","attributes":{},"value":["askpass","autograph","backports","base","boot","bslib","cachem","checkmate","cli","coda","codetools","compiler","crayon","datasets","digest","dplyr","evaluate","farver","fastmap","fontawesome","fs","future","future.apply","generics","ggforce","ggplot2","ggraph","ggrepel","globals","glue","graphics","graphlayouts","grDevices","grid","gridExtra","gtable","htmltools","htmlwidgets","httpuv","igraph","infernet","jquerylib","jsonlite","knitr","labeling","later","lattice","learnr","lifecycle","listenv","litedown","lme4","magrittr","manynet","manypkgs","markdown","MASS","Matrix","memoise","methods","migraph","mime","minqa","netrics","network","nlme","nloptr","NLP","otel","parallel","parallelly","patchwork","pdftools","pillar","pkgconfig","polyclip","promises","purrr","qpdf","R6","rbibutils","RColorBrewer","Rcpp","Rdpack","reformulas","remotes","rlang","rmarkdown","rprojroot","RSiena","rstudioapi","S7","sass","scales","shiny","slam","splines","statnet.common","stats","stringi","stringr","tibble","tidygraph","tidyr","tidyselect","tm","tools","tweenr","usethis","utf8","utils","vctrs","viridis","viridisLite","whisker","withr","xfun","xml2","xtable","yaml"]},{"type":"character","attributes":{},"value":["1.2.1","1.3.0","1.5.1","4.6.1","1.3-32","0.12.0","1.1.0","2.3.4","3.6.6","0.19-4.1","0.2-20","4.6.1","1.5.3","4.6.1","0.6.39","1.2.1","1.0.5","2.1.2","1.2.0","0.5.3","2.1.0","1.82.0","1.21.0","0.1.4","0.5.0","4.0.3","2.2.2","0.9.8","0.20.0","1.8.1","4.6.1","1.2.5","4.6.1","4.6.1","2.3.1","0.3.6","0.5.9","1.6.4","1.6.17","2.3.4","0.7.0","0.1.4","2.0.0","1.52","0.4.3","1.4.8","0.23-1","0.11.6","1.0.5","1.1.0","1.0","2.1-0","2.0.5","2.5.0","0.4.0","2.1","7.3-66","1.7-6","2.0.1","4.6.1","2.0.0","0.13","1.2.8","1.2.0","1.20.0","3.1-172","2.2.1","0.3-3","0.3.0","4.6.1","1.50.0","1.3.2","3.9.1","1.11.1","2.0.3","1.10-7","1.5.0","1.2.2","1.4.1","2.6.1","2.4.1","1.1-3","1.1.2","2.6.6","0.4.4","2.5.0.9000","1.3.0","2.32","2.1.1","1.6.6","0.19.0","0.2.2","0.4.10","1.4.0","1.14.0","0.1-56","4.6.1","4.13.0","4.6.1","1.8.9","1.6.0","3.3.1","1.3.1","1.3.2","1.2.1","0.7-18","4.6.1","2.0.3","3.2.2","1.2.6","4.6.1","0.7.3","0.6.5","0.4.3","0.4.1","3.0.3","0.62","1.6.0","1.8-8","2.3.12"]}]}]}
+{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["packages"]}},"value":[{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["packages","version"]},"class":{"type":"character","attributes":{},"value":["data.frame"]},"row.names":{"type":"integer","attributes":{},"value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118]}},"value":[{"type":"character","attributes":{},"value":["askpass","autograph","backports","base","boot","bslib","cachem","checkmate","cli","coda","codetools","compiler","crayon","datasets","digest","dplyr","evaluate","farver","fastmap","fontawesome","fs","future","future.apply","generics","ggforce","ggplot2","ggraph","ggrepel","globals","glue","graphics","graphlayouts","grDevices","grid","gridExtra","gtable","htmltools","htmlwidgets","httpuv","igraph","infernet","jquerylib","jsonlite","knitr","later","lattice","learnr","lifecycle","listenv","litedown","lme4","magrittr","manynet","manypkgs","markdown","MASS","Matrix","memoise","methods","mime","minqa","netrics","network","nlme","nloptr","NLP","otel","parallel","parallelly","patchwork","pdftools","pillar","pkgconfig","polyclip","promises","purrr","qpdf","R6","rbibutils","RColorBrewer","Rcpp","Rdpack","reformulas","remotes","rlang","rmarkdown","rprojroot","rsconnect","RSiena","rstudioapi","S7","sass","scales","shiny","slam","splines","statnet.common","stats","stringi","stringr","tibble","tidygraph","tidyr","tidyselect","tm","tools","tweenr","usethis","utils","vctrs","viridis","viridisLite","whisker","withr","xfun","xml2","xtable","yaml"]},{"type":"character","attributes":{},"value":["1.2.1","1.3.0","1.5.1","4.6.1","1.3-32","0.12.0","1.1.0","2.3.4","3.6.6","0.19-4.1","0.2-20","4.6.1","1.5.3","4.6.1","0.6.39","1.2.1","1.0.5","2.1.2","1.2.0","0.5.3","2.1.0","1.82.0","1.21.0","0.1.4","0.5.0","4.0.3","2.2.2","0.9.8","0.20.0","1.8.1","4.6.1","1.2.5","4.6.1","4.6.1","2.3.1","0.3.6","0.5.9","1.6.4","1.6.17","2.3.4","0.7.1","0.1.4","2.0.0","1.52","1.4.8","0.23-1","0.11.6","1.0.5","1.1.0","1.0","2.1-0","2.0.5","2.5.0","0.4.0","2.1","7.3-66","1.7-6","2.0.1","4.6.1","0.13","1.2.8","1.2.0","1.20.0","3.1-172","2.2.1","0.3-3","0.3.0","4.6.1","1.50.0","1.3.2","3.9.1","1.11.1","2.0.3","1.10-7","1.5.0","1.2.2","1.4.1","2.6.1","2.4.1","1.1-3","1.1.2","2.6.6","0.4.4","2.5.0.9000","1.3.0","2.32","2.1.1","1.11.2","1.6.15","0.19.0","0.2.2","0.4.10","1.4.0","1.14.0","0.1-56","4.6.1","4.13.0","4.6.1","1.8.9","1.6.0","3.3.1","1.3.1","1.3.2","1.2.1","0.7-18","4.6.1","2.0.3","3.2.2","4.6.1","0.7.3","0.6.5","0.4.3","0.4.1","3.0.3","0.62","1.6.0","1.8-8","2.3.12"]}]}]}
 </script>
 <!--/html_preserve-->
 </div>

@@ -110,6 +110,29 @@ if (window.hljs) {
 
 <article class="topics" id="learnr-tutorial-content">
 
+<style>
+html { font-size: 115%; }
+.callout {
+  border-left: 3px solid #5775B1;
+  padding: 0.1em 1em;
+  margin: 1.2em 0;
+}
+.callout-label { color: #5775B1; }
+.page-toc { font-style: italic; }
+.page-toc-link { color: #5775B1; cursor: pointer; text-decoration: underline; }
+.tutorialTitle { color: #5775B1 !important; }
+#tutorial-topic .nav-link { color: #5775B1 !important; }
+.section a:not(.btn) { color: #5775B1; }
+.section a:not(.btn):hover { color: #465E8E; }
+.btn-tutorial-run,
+.btn-tutorial-run:hover,
+.btn-tutorial-run:focus,
+.btn-tutorial-run:active {
+  background-color: #5775B1;
+  border-color: #5775B1;
+  color: #fff;
+}
+</style>
 <div id="section-this-tutorial" class="section level2">
 <h2>This tutorial</h2>
 <p><img src="https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExeDFidmtrcTJhenU1NGRtdXA5N292Ynp3Y3BxcHRhYjR2MnowOGJ0ZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/djRJNZqj508sE/giphy.gif" alt="gif of deadpool greeting" width = "900"/></p>
@@ -1155,9 +1178,124 @@ data-pipe="|&gt;">
 <script type="application/json" data-ui-opts="1">{"engine":"r","has_checker":false,"caption":"<span data-i18n=\"text.enginecap\" data-i18n-opts=\"{&quot;engine&quot;:&quot;R&quot;}\">R Code<\/span>"}</script>
 </div>
 </div>
-<div id="section-glossary" class="section level2">
-<h2>Glossary</h2>
-<p>Here are some of the terms that we have covered in this module:</p>
+<div id="section-summary" class="section level2">
+<h2>Summary</h2>
+<p>Well done — you have completed the tutorial on diversity and
+regression! Along the way, you have learned to use these functions:</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>to_layer()</code>, <code>to_unsigned(keep = )</code>,
+<code>to_giant()</code>, <code>to_subgraph()</code></td>
+<td>(manynet) prepare a network: one layer, positive ties, the main
+component, a subset of nodes</td>
+</tr>
+<tr class="even">
+<td><code>net_by_richness()</code></td>
+<td>(netrics) number of categories of an attribute in the network</td>
+</tr>
+<tr class="odd">
+<td><code>net_by_diversity()</code></td>
+<td>(netrics) Blau index: how evenly the nodes spread over an
+attribute’s categories</td>
+</tr>
+<tr class="even">
+<td><code>to_subgraphs()</code></td>
+<td>(manynet) splits the network into one subgraph for each
+category</td>
+</tr>
+<tr class="odd">
+<td><code>net_by_heterophily()</code></td>
+<td>(netrics) EI index: ties between (+1) rather than within (-1)
+categories</td>
+</tr>
+<tr class="even">
+<td><code>test_random()</code></td>
+<td>CUG test: compares a score with its distribution over random
+graphs</td>
+</tr>
+<tr class="odd">
+<td><code>to_permuted(with_attr = TRUE)</code></td>
+<td>(manynet) reassigns nodes’ positions while keeping the ties</td>
+</tr>
+<tr class="even">
+<td><code>test_permutation()</code></td>
+<td>QAP test: compares a score with its distribution over permutations
+of the network</td>
+</tr>
+<tr class="odd">
+<td><code>plot()</code></td>
+<td>(autograph) draws a test’s distribution, or an MRQAP model’s
+coefficients, against the observed values</td>
+</tr>
+<tr class="even">
+<td><code>estimate_mrqap()</code></td>
+<td>fits a network regression (MRQAP) from a formula</td>
+</tr>
+<tr class="odd">
+<td><code>ego()</code>, <code>alter()</code>, <code>diff()</code>,
+<code>same()</code></td>
+<td>sender, receiver, difference, and homophily terms of an
+attribute</td>
+</tr>
+<tr class="even">
+<td><code>same(diff = TRUE)</code>, <code>mix()</code>,
+<code>levels =</code></td>
+<td>split a categorical attribute by category or by pair of categories,
+and choose which ones enter</td>
+</tr>
+<tr class="odd">
+<td><code>| sender + receiver</code>, <code>(1 | sender) + (1 |
+receiver)</code></td>
+<td>sender and receiver fixed effects, or random intercepts</td>
+</tr>
+<tr class="even">
+<td><code>tidy()</code>, <code>glance()</code>,
+<code>summary()</code></td>
+<td>a model’s table of coefficients, its summary statistics, or
+both</td>
+</tr>
+<tr class="odd">
+<td><code>control_mrqap()</code></td>
+<td>shows and checks a model’s controls, such as <code>family</code>,
+<code>permute</code>, <code>seed</code>, and <code>ncores</code></td>
+</tr>
+<tr class="even">
+<td><code>tie()</code>, <code>exchange()</code>,
+<code>indeg()</code></td>
+<td>terms that read another layer: its ties, its reverse ties, or a
+node’s indegree</td>
+</tr>
+<tr class="odd">
+<td><code>reporter()</code>, <code>reporter_ego</code>,
+<code>reporter_alter</code></td>
+<td>terms about who made each report in a cognitive social
+structure</td>
+</tr>
+<tr class="even">
+<td><code>specify_ergm()</code></td>
+<td>rewrites an MRQAP formula for <code>{ergm}</code>, and names each
+term it drops</td>
+</tr>
+</tbody>
+</table>
+<p>When you are ready, continue with the “Diffusion and Contagion”
+tutorial, where the network is given and we ask what spreads across it.
+Run <code>run_tute()</code> at the console to see all available
+tutorials.</p>
+<div id="section-glossary" class="section level3">
+<h3>Glossary</h3>
+<p>Here are some of the terms that we have covered in this tutorial:</p>
 <dl>
 <dt>
 Alter
@@ -1573,20 +1711,20 @@ learnr:::store_exercise_cache(structure(list(label = "rich", global_setup = stru
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "richness-question", 
     question = structure("Which variable is the most ‘diverse’ according to this richness measure?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_2dcac5e", 
+    "character")), answers = list(structure(list(id = "lnr_ans_5374eee", 
         option = "Gender", value = "Gender", label = structure("Gender", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_23baa2a", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_8a9f59d", 
         option = "PowerOrigin", value = "PowerOrigin", label = structure("PowerOrigin", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = structure("There are four categories available in this data for power origin, while the other variables include only two categories each.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_a0f4956", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_6815b8e", 
         option = "Attractive", value = "Attractive", label = structure("Attractive", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_fb6c046", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_34a6812", 
         option = "Rich", value = "Rich", label = structure("Rich", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_3ac49e0", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_45f15fb", 
         option = "Intellect", value = "Intellect", label = structure("Intellect", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
     "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
@@ -1597,7 +1735,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "richness-question-answer", question = "richness-question"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 1043207766.01422, options = list()), class = c("learnr_radio", 
+    seed = 432088897.798793, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
 
@@ -1796,15 +1934,15 @@ learnr:::store_exercise_cache(structure(list(label = "ei", global_setup = struct
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "homophily-present", 
     question = structure("For which variables is there a sign of some homophily effect according to the EI index? (Choose all that apply)", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_3fc400b", 
+    "character")), answers = list(structure(list(id = "lnr_ans_80ec399", 
         option = "Gender", value = "Gender", label = structure("Gender", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = structure("Yes, looks like there might be some gender homophily present.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_a2c6a36", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_9f894b1", 
         option = "PowerOrigin", value = "PowerOrigin", label = structure("PowerOrigin", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("The score for power origin homophily is so close to 0 that it does not seem to signal much.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_45ca01a", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_a22cd8", 
         option = "Attractive", value = "Attractive", label = structure("Attractive", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = structure("And looks like a fairly large effect for homophily on the basis of looks…", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
@@ -1816,7 +1954,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "homophily-present-answer", question = "homophily-present"), 
     loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
-    seed = 917833743.5726, options = list()), class = c("learnr_checkbox", 
+    seed = 658301040.193455, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
  
@@ -1893,25 +2031,25 @@ learnr:::store_exercise_cache(structure(list(label = "rando", global_setup = str
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "cuginterp-qn", 
     question = structure("Which of the following is true?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_fe69120", 
+    "character")), answers = list(structure(list(id = "lnr_ans_7cf56ba", 
         option = "Attractive superheroes only hang out with other attractive superheroes.", 
         value = "Attractive superheroes only hang out with other attractive superheroes.", 
         label = structure("Attractive superheroes only hang out with other attractive superheroes.", html = TRUE, class = c("html", 
-        "character")), correct = FALSE, message = structure("That’s okay: you learn more from mistakes than successes. Let’s do it one more time. <img src=\"https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExeW9jbXg5dDBndjRpcWc2enhyOTZvbjloeGFpbmJndXNrMm05MHdtZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ziLadIVnOGCKk/giphy.gif\" alt=\"gif of thor frustration\"/>", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = structure("Let’s try it again. <img src=\"https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExeW9jbXg5dDBndjRpcWc2enhyOTZvbjloeGFpbmJndXNrMm05MHdtZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ziLadIVnOGCKk/giphy.gif\" alt=\"gif of thor frustration\"/>", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_16d817f", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_b6d71f7", 
         option = "There is significantly less power origin heterophily than expected.", 
         value = "There is significantly less power origin heterophily than expected.", 
         label = structure("There is significantly less power origin heterophily than expected.", html = TRUE, class = c("html", 
-        "character")), correct = TRUE, message = structure("Wicked smaht!", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = structure("Excellent!", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_1fa0866", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_1a1b59a", 
         option = "There is no evidence of gender homophily.", 
         value = "There is no evidence of gender homophily.", 
         label = structure("There is no evidence of gender homophily.", html = TRUE, class = c("html", 
-        "character")), correct = TRUE, message = structure("Super job!", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = structure("Lovely job!", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_a703eb4", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_cdddae1", 
         option = "There is significant power origin homophily.", 
         value = "There is significant power origin homophily.", 
         label = structure("There is significant power origin homophily.", html = TRUE, class = c("html", 
@@ -1925,7 +2063,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "cuginterp-qn-answer", question = "cuginterp-qn"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 1491540851.30545, options = list()), class = c("learnr_checkbox", 
+    seed = 236233209.389995, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
 
@@ -1999,25 +2137,25 @@ learnr:::store_exercise_cache(structure(list(label = "perm", global_setup = stru
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "cupqap-qn", 
     question = structure("Which of the following is true?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_366c4d7", 
+    "character")), answers = list(structure(list(id = "lnr_ans_6f2c3f4", 
         option = "Random networks retain the structure of the original network.", 
         value = "Random networks retain the structure of the original network.", 
         label = structure("Random networks retain the structure of the original network.", html = TRUE, class = c("html", 
-        "character")), correct = FALSE, message = structure("Please try again. <img src=\"https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExeW9jbXg5dDBndjRpcWc2enhyOTZvbjloeGFpbmJndXNrMm05MHdtZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ziLadIVnOGCKk/giphy.gif\" alt=\"gif of thor frustration\"/>", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = structure("But no need to fret, try it again. <img src=\"https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExeW9jbXg5dDBndjRpcWc2enhyOTZvbjloeGFpbmJndXNrMm05MHdtZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ziLadIVnOGCKk/giphy.gif\" alt=\"gif of thor frustration\"/>", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_ee26544", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_cf86489", 
         option = "Permuted networks retain the structure of the original network.", 
         value = "Permuted networks retain the structure of the original network.", 
         label = structure("Permuted networks retain the structure of the original network.", html = TRUE, class = c("html", 
-        "character")), correct = TRUE, message = structure("Splendid!", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = structure("That’s glorious!", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_e81080b", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_3661b62", 
         option = "Both random and permuted networks retain the proportion of attributes from the original network.", 
         value = "Both random and permuted networks retain the proportion of attributes from the original network.", 
         label = structure("Both random and permuted networks retain the proportion of attributes from the original network.", html = TRUE, class = c("html", 
-        "character")), correct = TRUE, message = structure("Splendid!", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = structure("Wonderful!", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_e2d6a6a", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_5d17f09", 
         option = "Permuted networks retain the ties among the same nodes from the original network.", 
         value = "Permuted networks retain the ties among the same nodes from the original network.", 
         label = structure("Permuted networks retain the ties among the same nodes from the original network.", html = TRUE, class = c("html", 
@@ -2031,7 +2169,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "cupqap-qn-answer", question = "cupqap-qn"), 
     loading = NULL, random_answer_order = TRUE, allow_retry = TRUE, 
-    seed = 2132549934.00695, options = list()), class = c("learnr_checkbox", 
+    seed = 1463683518.81842, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
  
@@ -2110,25 +2248,25 @@ learnr:::store_exercise_cache(structure(list(label = "testperm", global_setup = 
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "cupqap-results", 
     question = structure("What can we say from these results?", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_b215ba9", 
+    "character")), answers = list(structure(list(id = "lnr_ans_a62cd22", 
         option = "We can reject the null hypothesis that there is no homophily for gender in the comparison with random networks", 
         value = "We can reject the null hypothesis that there is no homophily for gender in the comparison with random networks", 
         label = structure("We can reject the null hypothesis that there is no homophily for gender in the comparison with random networks", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("We cannot reject the null hypothesis since the result is in the range of expected scores across randomised networks, indicated by the red line between the grey shaded zones.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_7b2153e", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_551843b", 
         option = "We can reject the null hypothesis that there is no homophily for power origin in the comparison with random networks", 
         value = "We can reject the null hypothesis that there is no homophily for power origin in the comparison with random networks", 
         label = structure("We can reject the null hypothesis that there is no homophily for power origin in the comparison with random networks", html = TRUE, class = c("html", 
-        "character")), correct = TRUE, message = structure("Super job!", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = structure("Amazing!", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_50cfba9", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_14670f", 
         option = "We can reject the null hypothesis that there is no homophily for power origin in both CUG and QAP tests", 
         value = "We can reject the null hypothesis that there is no homophily for power origin in both CUG and QAP tests", 
         label = structure("We can reject the null hypothesis that there is no homophily for power origin in both CUG and QAP tests", html = TRUE, class = c("html", 
-        "character")), correct = TRUE, message = structure("Spectacular job!", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = structure("Delightful!", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_67a89c9", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_9ef6149", 
         option = "We can reject the null hypothesis that there is no homophily for gender in both CUG and QAP tests", 
         value = "We can reject the null hypothesis that there is no homophily for gender in both CUG and QAP tests", 
         label = structure("We can reject the null hypothesis that there is no homophily for gender in both CUG and QAP tests", html = TRUE, class = c("html", 
@@ -2142,7 +2280,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "cupqap-results-answer", question = "cupqap-results"), 
     loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
-    seed = 714951983.167075, options = list()), class = c("learnr_checkbox", 
+    seed = 1350659127.37105, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
 
@@ -2339,31 +2477,31 @@ learnr:::store_exercise_cache(structure(list(label = "qapinterp", global_setup =
 
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "qap-interp", question = structure("What can we say from the results from model 1?", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_4b75ee7", 
+"character")), answers = list(structure(list(id = "lnr_ans_f6b7baf", 
     option = "Researchers send more messages to those who are cited more", 
     value = "Researchers send more messages to those who are cited more", 
     label = structure("Researchers send more messages to those who are cited more", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = structure("Looks like alter Citations is not significant.", html = TRUE, class = c("html", 
     "character")), type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_a2798e", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_b430c41", 
     option = "Researchers send more messages to those with a similar number of citations", 
     value = "Researchers send more messages to those with a similar number of citations", 
     label = structure("Researchers send more messages to those with a similar number of citations", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = structure("Looks like diff Citations is not significant.", html = TRUE, class = c("html", 
     "character")), type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_8e636c6", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_28b9fe6", 
     option = "Researchers send more messages to mathematicians than anthropologists", 
     value = "Researchers send more messages to mathematicians than anthropologists", 
     label = structure("Researchers send more messages to mathematicians than anthropologists", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = structure("Looks like alter Discipline Mathematics is not significant.", html = TRUE, class = c("html", 
     "character")), type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_c35489f", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_11c6cf4", 
     option = "Researchers send more messages to sociologists than anthropologists", 
     value = "Researchers send more messages to sociologists than anthropologists", 
     label = structure("Researchers send more messages to sociologists than anthropologists", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = structure("Looks like alter Discipline Sociology is not significant.", html = TRUE, class = c("html", 
     "character")), type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_76090ed", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_41eb0a9", 
     option = "Not much", value = "Not much", label = structure("Not much", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = structure("Yes, the fitted coefficients are, if not typical, at least unsurprising from permutations of the network and so there’s no evidence for rejecting the null hypothesis on the basis of this data.", html = TRUE, class = c("html", 
     "character")), type = "literal"), class = c("tutorial_question_answer", 
@@ -2374,7 +2512,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
 "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
 "character")), message = NULL, post_message = NULL), ids = list(
     answer = "qap-interp-answer", question = "qap-interp"), loading = NULL, 
-    random_answer_order = FALSE, allow_retry = TRUE, seed = 153505510.928518, 
+    random_answer_order = FALSE, allow_retry = TRUE, seed = 2026350759.55641, 
     options = list()), class = c("learnr_radio", "tutorial_question"
 )), session = session)
 </script>
@@ -2511,24 +2649,24 @@ learnr:::store_exercise_cache(structure(list(label = "levels", global_setup = st
  
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "cats-qn", question = structure("Which of the following are true? (Choose all that apply)", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_cfe1c31", 
+"character")), answers = list(structure(list(id = "lnr_ans_57a5173", 
     option = "Without `levels =`, `mix(Discipline)` would add 15 columns.", 
     value = "Without `levels =`, `mix(Discipline)` would add 15 columns.", 
     label = structure("Without <code>levels =<\u002fcode>, <code>mix(Discipline)<\u002fcode> would add 15 columns.", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = structure("Four disciplines make 4 x 4 = 16 pairs of sender and receiver, less one pair as the reference.", html = TRUE, class = c("html", 
     "character")), type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_49baad8", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_82b6e63", 
     option = "In `model2b`, sociologists are compared with anthropologists only.", 
     value = "In `model2b`, sociologists are compared with anthropologists only.", 
     label = structure("In <code>model2b<\u002fcode>, sociologists are compared with anthropologists only.", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = structure("The categories left out by <code>levels =<\u002fcode> become the reference together, so sociologists are compared with everyone else.", html = TRUE, class = c("html", 
     "character")), type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_92765b0", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_dda0831", 
     option = "In `model2b`, sociologists are compared with all other disciplines together.", 
     value = "In `model2b`, sociologists are compared with all other disciplines together.", 
     label = structure("In <code>model2b<\u002fcode>, sociologists are compared with all other disciplines together.", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_e824206", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_f0e94a1", 
     option = "`same(Discipline, diff = TRUE)` gives one coefficient for all disciplines.", 
     value = "`same(Discipline, diff = TRUE)` gives one coefficient for all disciplines.", 
     label = structure("<code>same(Discipline, diff = TRUE)<\u002fcode> gives one coefficient for all disciplines.", html = TRUE, class = c("html", 
@@ -2541,7 +2679,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
 "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
 "character")), message = NULL, post_message = NULL), ids = list(
     answer = "cats-qn-answer", question = "cats-qn"), loading = NULL, 
-    random_answer_order = FALSE, allow_retry = TRUE, seed = 1126627616.47537, 
+    random_answer_order = FALSE, allow_retry = TRUE, seed = 207528476.403362, 
     options = list()), class = c("learnr_checkbox", "tutorial_question"
 )), session = session)
 </script>
@@ -2677,24 +2815,24 @@ learnr:::store_exercise_cache(structure(list(label = "random", global_setup = st
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "effects-qn", 
     question = structure("Which of the following are true? (Choose all that apply)", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_4e3b5ea", 
+    "character")), answers = list(structure(list(id = "lnr_ans_dee3edf", 
         option = "With `| sender`, the model cannot estimate `ego(Citations)`.", 
         value = "With `| sender`, the model cannot estimate `ego(Citations)`.", 
         label = structure("With <code>| sender<\u002fcode>, the model cannot estimate <code>ego(Citations)<\u002fcode>.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = structure("A sender’s citations do not vary within their own ties, so the sender fixed effect absorbs them.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_ef0ca11", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_e1bd9af", 
         option = "With `(1 | sender)`, the model cannot estimate `ego(Citations)`.", 
         value = "With `(1 | sender)`, the model cannot estimate `ego(Citations)`.", 
         label = structure("With <code>(1 | sender)<\u002fcode>, the model cannot estimate <code>ego(Citations)<\u002fcode>.", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = structure("Random intercepts keep the nodal terms; only fixed effects absorb them.", html = TRUE, class = c("html", 
         "character")), type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_ed9851a", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_a715074", 
         option = "A fixed-effects model reports a within R-squared.", 
         value = "A fixed-effects model reports a within R-squared.", 
         label = structure("A fixed-effects model reports a within R-squared.", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_1b0e739", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_57fd0e7", 
         option = "`(1 | sender)` and `| sender` fit the same model.", 
         value = "`(1 | sender)` and `| sender` fit the same model.", 
         label = structure("<code>(1 | sender)<\u002fcode> and <code>| sender<\u002fcode> fit the same model.", html = TRUE, class = c("html", 
@@ -2708,7 +2846,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
     "character")), message = NULL, post_message = NULL), ids = list(
         answer = "effects-qn-answer", question = "effects-qn"), 
     loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
-    seed = 1911249263.61, options = list()), class = c("learnr_checkbox", 
+    seed = 683356527.681787, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
  
@@ -2781,18 +2919,18 @@ learnr:::store_exercise_cache(structure(list(label = "control", global_setup = s
  
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "control-qn", question = structure("When does <code>ncores = 2<\u002fcode> make a model faster?", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_c786440", 
+"character")), answers = list(structure(list(id = "lnr_ans_402b312", 
     option = "Always, since two cores do twice the work.", value = "Always, since two cores do twice the work.", 
     label = structure("Always, since two cores do twice the work.", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = structure("Starting the workers takes time too, so a quick model can be slower in parallel.", html = TRUE, class = c("html", 
     "character")), type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_88a1ef3", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_7e1b63e", 
     option = "For a gaussian model of 30 nodes with 200 permutations.", 
     value = "For a gaussian model of 30 nodes with 200 permutations.", 
     label = structure("For a gaussian model of 30 nodes with 200 permutations.", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = structure("A gaussian model solves its design once, so each permutation is already cheap.", html = TRUE, class = c("html", 
     "character")), type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_428518a", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_b7eb948", 
     option = "For a binomial model of 100 nodes with 1,000 or more permutations.", 
     value = "For a binomial model of 100 nodes with 1,000 or more permutations.", 
     label = structure("For a binomial model of 100 nodes with 1,000 or more permutations.", html = TRUE, class = c("html", 
@@ -2804,7 +2942,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
 "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
 "character")), message = NULL, post_message = NULL), ids = list(
     answer = "control-qn-answer", question = "control-qn"), loading = NULL, 
-    random_answer_order = FALSE, allow_retry = TRUE, seed = 1659299058.22733, 
+    random_answer_order = FALSE, allow_retry = TRUE, seed = 1000885206.53393, 
     options = list()), class = c("learnr_radio", "tutorial_question"
 )), session = session)
 </script>
@@ -3002,24 +3140,24 @@ learnr:::store_exercise_cache(structure(list(label = "reporters", global_setup =
 
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "css-qn", question = structure("Which of the following are true? (Choose all that apply)", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_eaeadc", 
+"character")), answers = list(structure(list(id = "lnr_ans_573fb8a", 
     option = "`tie(friends)` reads each reporter's own report of friendship.", 
     value = "`tie(friends)` reads each reporter's own report of friendship.", 
     label = structure("<code>tie(friends)<\u002fcode> reads each reporter’s own report of friendship.", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = structure("<code>friends<\u002fcode> is a CSS layer, so each report of advice is matched with the same reporter’s report of friendship.", html = TRUE, class = c("html", 
     "character")), type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_5082e9f", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_c0ccbfd", 
     option = "`indeg(reports, node = \"ego\")` reads each reporter's own report of the reporting structure.", 
     value = "`indeg(reports, node = \"ego\")` reads each reporter's own report of the reporting structure.", 
     label = structure("<code>indeg(reports, node = &quot;ego&quot;)<\u002fcode> reads each reporter’s own report of the reporting structure.", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = structure("<code>reports<\u002fcode> is not a CSS, so every report shares the one formal structure.", html = TRUE, class = c("html", 
     "character")), type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_5b61997", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_30ae1c6", 
     option = "`reporter_ego` asks whether managers report their own advice-seeking differently.", 
     value = "`reporter_ego` asks whether managers report their own advice-seeking differently.", 
     label = structure("<code>reporter_ego<\u002fcode> asks whether managers report their own advice-seeking differently.", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_ebbe7a9", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_f0d4b1d", 
     option = "`tie(advice)` would be a good control for the outcome's own ties.", 
     value = "`tie(advice)` would be a good control for the outcome's own ties.", 
     label = structure("<code>tie(advice)<\u002fcode> would be a good control for the outcome’s own ties.", html = TRUE, class = c("html", 
@@ -3032,7 +3170,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
 "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
 "character")), message = NULL, post_message = NULL), ids = list(
     answer = "css-qn-answer", question = "css-qn"), loading = NULL, 
-    random_answer_order = FALSE, allow_retry = TRUE, seed = 378246107.323865, 
+    random_answer_order = FALSE, allow_retry = TRUE, seed = 688317622.179477, 
     options = list()), class = c("learnr_checkbox", "tutorial_question"
 )), session = session)
 </script>
@@ -3103,18 +3241,18 @@ learnr:::store_exercise_cache(structure(list(label = "specify", global_setup = s
  
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "specify-qn", question = structure("Why does <code>specify_ergm()<\u002fcode> drop <code>reporter_ego<\u002fcode>?", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_c2afe03", 
+"character")), answers = list(structure(list(id = "lnr_ans_9db316e", 
     option = "Because ergm fits one report of a network, so it has no reporter.", 
     value = "Because ergm fits one report of a network, so it has no reporter.", 
     label = structure("Because ergm fits one report of a network, so it has no reporter.", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_48898c9", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_3a01d57", 
     option = "Because `reporter_ego` reads the outcome's own ties.", 
     value = "Because `reporter_ego` reads the outcome's own ties.", 
     label = structure("Because <code>reporter_ego<\u002fcode> reads the outcome’s own ties.", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = structure("<code>reporter_ego<\u002fcode> describes the reporter, not the ties. The reason is in the <code>reason<\u002fcode> column of <code>summary()<\u002fcode>.", html = TRUE, class = c("html", 
     "character")), type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_ab368bc", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_6e7671a", 
     option = "Because ergm cannot fit any dyadic term.", value = "Because ergm cannot fit any dyadic term.", 
     label = structure("Because ergm cannot fit any dyadic term.", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = structure("ergm fits many dyadic terms, such as <code>absdiff()<\u002fcode> and <code>edgecov()<\u002fcode>.", html = TRUE, class = c("html", 
@@ -3126,7 +3264,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
 "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
 "character")), message = NULL, post_message = NULL), ids = list(
     answer = "specify-qn-answer", question = "specify-qn"), loading = NULL, 
-    random_answer_order = FALSE, allow_retry = TRUE, seed = 407160024.310401, 
+    random_answer_order = FALSE, allow_retry = TRUE, seed = 459185432.786175, 
     options = list()), class = c("learnr_radio", "tutorial_question"
 )), session = session)
 </script>
@@ -3198,9 +3336,10 @@ learnr:::store_exercise_cache(structure(list(label = "freeplay", global_setup = 
 <!--/html_preserve-->
 <!--html_preserve-->
 <script type="application/shiny-prerendered" data-context="execution_dependencies">
-{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["packages"]}},"value":[{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["packages","version"]},"class":{"type":"character","attributes":{},"value":["data.frame"]},"row.names":{"type":"integer","attributes":{},"value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119]}},"value":[{"type":"character","attributes":{},"value":["askpass","autograph","backports","base","boot","bslib","cachem","checkmate","cli","coda","codetools","compiler","crayon","datasets","digest","dplyr","evaluate","farver","fastmap","fontawesome","fs","future","future.apply","generics","ggforce","ggplot2","ggraph","ggrepel","globals","glue","graphics","graphlayouts","grDevices","grid","gridExtra","gtable","htmltools","htmlwidgets","httpuv","igraph","infernet","jquerylib","jsonlite","knitr","later","lattice","learnr","lifecycle","listenv","litedown","lme4","magrittr","manynet","manypkgs","markdown","MASS","Matrix","memoise","methods","migraph","mime","minqa","netrics","network","nlme","nloptr","NLP","otel","parallel","parallelly","patchwork","pdftools","pillar","pkgconfig","polyclip","promises","purrr","qpdf","R6","rbibutils","RColorBrewer","Rcpp","Rdpack","reformulas","remotes","renv","rlang","rmarkdown","rprojroot","rsconnect","rstudioapi","S7","sass","scales","shiny","slam","splines","statnet.common","stats","stringi","stringr","tibble","tidygraph","tidyr","tidyselect","tm","tools","tweenr","usethis","utils","vctrs","viridis","viridisLite","whisker","withr","xfun","xml2","xtable","yaml"]},{"type":"character","attributes":{},"value":["1.2.1","1.3.0","1.5.1","4.6.1","1.3-32","0.12.0","1.1.0","2.3.4","3.6.6","0.19-4.1","0.2-20","4.6.1","1.5.3","4.6.1","0.6.39","1.2.1","1.0.5","2.1.2","1.2.0","0.5.3","2.1.0","1.82.0","1.21.0","0.1.4","0.5.0","4.0.3","2.2.2","0.9.8","0.20.0","1.8.1","4.6.1","1.2.5","4.6.1","4.6.1","2.3.1","0.3.6","0.5.9","1.6.4","1.6.17","2.3.4","0.7.0","0.1.4","2.0.0","1.52","1.4.8","0.23-1","0.11.6","1.0.5","1.1.0","1.0","2.1-0","2.0.5","2.5.0","0.4.0","2.1","7.3-66","1.7-6","2.0.1","4.6.1","2.0.0","0.13","1.2.8","1.2.0","1.20.0","3.1-172","2.2.1","0.3-3","0.3.0","4.6.1","1.50.0","1.3.2","3.9.1","1.11.1","2.0.3","1.10-7","1.5.0","1.2.2","1.4.1","2.6.1","2.4.1","1.1-3","1.1.2","2.6.6","0.4.4","2.5.0.9000","1.3.1","1.3.0","2.32","2.1.1","1.11.2","0.19.0","0.2.2","0.4.10","1.4.0","1.14.0","0.1-56","4.6.1","4.13.0","4.6.1","1.8.9","1.6.0","3.3.1","1.3.1","1.3.2","1.2.1","0.7-18","4.6.1","2.0.3","3.2.2","4.6.1","0.7.3","0.6.5","0.4.3","0.4.1","3.0.3","0.62","1.6.0","1.8-8","2.3.12"]}]}]}
+{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["packages"]}},"value":[{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["packages","version"]},"class":{"type":"character","attributes":{},"value":["data.frame"]},"row.names":{"type":"integer","attributes":{},"value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118]}},"value":[{"type":"character","attributes":{},"value":["askpass","autograph","backports","base","boot","bslib","cachem","checkmate","cli","coda","codetools","compiler","crayon","datasets","digest","dplyr","evaluate","farver","fastmap","fontawesome","fs","future","future.apply","generics","ggforce","ggplot2","ggraph","ggrepel","globals","glue","graphics","graphlayouts","grDevices","grid","gridExtra","gtable","htmltools","htmlwidgets","httpuv","igraph","infernet","jquerylib","jsonlite","knitr","later","lattice","learnr","lifecycle","listenv","litedown","lme4","magrittr","manynet","manypkgs","markdown","MASS","Matrix","memoise","methods","mime","minqa","netrics","network","nlme","nloptr","NLP","otel","parallel","parallelly","patchwork","pdftools","pillar","pkgconfig","polyclip","promises","purrr","qpdf","R6","rbibutils","RColorBrewer","Rcpp","Rdpack","reformulas","remotes","rlang","rmarkdown","rprojroot","rsconnect","RSiena","rstudioapi","S7","sass","scales","shiny","slam","splines","statnet.common","stats","stringi","stringr","tibble","tidygraph","tidyr","tidyselect","tm","tools","tweenr","usethis","utils","vctrs","viridis","viridisLite","whisker","withr","xfun","xml2","xtable","yaml"]},{"type":"character","attributes":{},"value":["1.2.1","1.3.0","1.5.1","4.6.1","1.3-32","0.12.0","1.1.0","2.3.4","3.6.6","0.19-4.1","0.2-20","4.6.1","1.5.3","4.6.1","0.6.39","1.2.1","1.0.5","2.1.2","1.2.0","0.5.3","2.1.0","1.82.0","1.21.0","0.1.4","0.5.0","4.0.3","2.2.2","0.9.8","0.20.0","1.8.1","4.6.1","1.2.5","4.6.1","4.6.1","2.3.1","0.3.6","0.5.9","1.6.4","1.6.17","2.3.4","0.7.1","0.1.4","2.0.0","1.52","1.4.8","0.23-1","0.11.6","1.0.5","1.1.0","1.0","2.1-0","2.0.5","2.5.0","0.4.0","2.1","7.3-66","1.7-6","2.0.1","4.6.1","0.13","1.2.8","1.2.0","1.20.0","3.1-172","2.2.1","0.3-3","0.3.0","4.6.1","1.50.0","1.3.2","3.9.1","1.11.1","2.0.3","1.10-7","1.5.0","1.2.2","1.4.1","2.6.1","2.4.1","1.1-3","1.1.2","2.6.6","0.4.4","2.5.0.9000","1.3.0","2.32","2.1.1","1.11.2","1.6.15","0.19.0","0.2.2","0.4.10","1.4.0","1.14.0","0.1-56","4.6.1","4.13.0","4.6.1","1.8.9","1.6.0","3.3.1","1.3.1","1.3.2","1.2.1","0.7-18","4.6.1","2.0.3","3.2.2","4.6.1","0.7.3","0.6.5","0.4.3","0.4.1","3.0.3","0.62","1.6.0","1.8-8","2.3.12"]}]}]}
 </script>
 <!--/html_preserve-->
+</div>
 </div>
 
 </article> <!-- topics -->

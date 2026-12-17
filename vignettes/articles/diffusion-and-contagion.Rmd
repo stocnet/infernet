@@ -1373,9 +1373,39 @@ and measure exposure, thresholds, and adopter categories in observed data.
 As the doctors showed, a pattern that looks like contagion
 can also come from outside the network.
 
+Along the way, you have learned to use these functions:
+
+| Function | What it does |
+|---|---|
+| `create_lattice()`, `create_ring()`, `generate_random()`, `generate_scalefree()`, `generate_smallworld()`, `generate_configuration()` | (manynet) make networks of contrasting structure to diffuse on |
+| `play_diffusion()` | (manynet) plays one diffusion on a network |
+| `play_diffusion(seeds = , threshold = , transmissibility = )` | (manynet) where it starts, how many (or what share of) contacts a node needs, and the chance of passing on |
+| `play_diffusion(recovery = , waning = , onset = , immune = )` | (manynet) compartmental models: recovery, waning immunity, a latent period, and vaccinated nodes |
+| `play_diffusion(background = , prevalence = )` | (manynet) adoption from outside the network, or from how common adoption already is |
+| `play_diffusion(attribute = , compartments = , transitions = )` | (manynet) models of your own, with named states and a table of moves between them |
+| `play_diffusions(times = , control = )` | plays many diffusions, reproducibly with a `seed` and in parallel with `ncores` |
+| `sweep_diffusion(vary = )` | plays diffusions over a range of settings, such as thresholds or seeding strategies |
+| `as_changelist()`, `as_diffusion()` | (manynet) the events of a diffusion, and its summary at each step |
+| `graphr()`, `graphs()`, `grapht()` | (autograph) graph the outcome, the stages, or an animation of a diffusion |
+| `plot()` | (autograph) draws a diffusion's adoption curve, or simulations against an `observed` diffusion |
+| `net_by_infection_complete()`, `net_by_infection_total()` | (netrics) when the whole network is infected, and what share of it is ever infected |
+| `net_by_tipping()` | (netrics) the smallest share of seeds that brings the whole network over |
+| `net_by_reproduction()`, `net_by_immunity()` | (netrics) the reproduction number, and the share to vaccinate for herd immunity |
+| `tie_by_width()`, `tie_is_long()` | (netrics) how wide the bridge of each tie is, and which ties are long |
+| `node_by_contagion()` | (netrics) how far a complex contagion travels from each node |
+| `node_is_random()`, `node_is_max()`, `node_is_min()`, `node_is_neighbor()` | (netrics) choose nodes to seed or to vaccinate |
+| `node_is_independent()`, `node_is_cutpoint()`, `node_is_core()`, `node_is_fold()`, `node_is_mentor()` | (netrics) other strategies for choosing nodes to seed |
+| `node_by_neighbours_degree()` | (netrics) the mean degree of each node's contacts, for acquaintance vaccination |
+| `test_distributions()` | permutation test of whether two sets of simulated diffusions come from the same model |
+| `bind_changes()` | (manynet) adds observed adoptions to a network as a diffusion |
+| `test_gof()` | goodness of fit of a model's simulations to an observed diffusion |
+| `node_by_adopt_threshold()` | (netrics) the share of each node's contacts that adopted before it did |
+| `node_in_adopter()` | (netrics) sorts adopters into adopter categories by when they adopted |
+| `to_influence()`, `to_proximity()` | (manynet) weight each node's contacts, or measure how alike two nodes' ties are |
+
 ### Glossary
 
-Here are some of the terms that we have covered in this module:
+Here are some of the terms that we have covered in this tutorial:
 
 `r print_glossary()`
 

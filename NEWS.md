@@ -1,3 +1,10 @@
+# infernet 0.7.1
+
+## Tutorials
+
+- Added "Summary" sections to tutorials, including function overview and glossary
+- Fixed `gof()` in "ERGMs" tutorial failing with "Progress$new() inside a Shiny app"
+
 # infernet 0.7.0
 
 ## Package
