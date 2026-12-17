@@ -1,0 +1,2 @@
+# Rendered learnr tutorials: exclude from GitHub language stats and collapse in diffs
+inst/tutorials/**/*.html linguist-generated=true

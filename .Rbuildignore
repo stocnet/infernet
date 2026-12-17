@@ -27,3 +27,4 @@ vignettes/precompile\.R
 ^\.git$
 ^benchmarks$
 ^development$
+^\.gitattributes$
